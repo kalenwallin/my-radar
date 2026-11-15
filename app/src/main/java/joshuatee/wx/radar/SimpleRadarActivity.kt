@@ -56,7 +56,6 @@ import com.google.android.material.card.MaterialCardView
 import joshuatee.wx.R
 import joshuatee.wx.WX
 import joshuatee.wx.external.ExternalPolygon
-import joshuatee.wx.objects.FutureVoid
 import joshuatee.wx.objects.LatLon
 import joshuatee.wx.objects.ObjectWarning
 import joshuatee.wx.objects.PolygonWarning
@@ -121,6 +120,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         private const val PREF_HIDDEN_SITES = "SIMPLE_RADAR_HIDDEN_SITES"
         private const val PREF_ADDED_SITES = "SIMPLE_RADAR_ADDED_SITES"
         private const val PREF_SHOW_LIGHT = "SIMPLE_RADAR_SHOW_LIGHT"
+        private const val PREF_HIDE_CLUTTER = "SIMPLE_RADAR_HIDE_CLUTTER"
         private const val PREF_INITIALIZED = "SIMPLE_RADAR_INITIALIZED"
         private const val PRODUCT = "N0Q"
 
@@ -137,6 +137,9 @@ class SimpleRadarActivity : VideoRecordActivity() {
         private const val LOOP_MS = 60 * 60 * 1000L
         private const val MAX_FRAMES = 12
         private const val FRAME_MATCH_MS = 8 * 60 * 1000L
+
+        // a scan's classification is posted about when the scan is (see SimpleRadarEchoFilter)
+        private const val CLASSIFICATION_MATCH_MS = 3 * 60 * 1000L
 
         // playback speed (index into SPEEDS), remembered between visits
         private const val PREF_SPEED = "SIMPLE_RADAR_SPEED"
@@ -208,8 +211,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private val neighborRenders = mutableMapOf<String, NexradRender>()
     private var addedRadarSites = emptySet<String>()
 
+    // A downloaded loop scan and the echo filter to decode it with (null shows it unfiltered).
+    private class FrameFile(val name: String, val filter: SimpleRadarEchoFilter?)
+
     // timeMillis is the main radar's scan time
-    private class LoopFrame(val timeMillis: Long, val mainFile: String, val neighborFiles: List<String?>)
+    private class LoopFrame(val timeMillis: Long, val main: FrameFile, val neighbors: List<FrameFile?>)
 
     // where the user is: GPS when allowed, otherwise the location saved in the full app's settings (west longitudes negative)
     private lateinit var userLatLon: LatLon
@@ -299,6 +305,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         menu.findItem(R.id.action_simple_radar_show_light)?.isChecked = showLightPrecipitation
+        menu.findItem(R.id.action_simple_radar_show_clutter)?.isChecked = !hideClutter
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -313,6 +320,14 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 item.isChecked = show
                 updateLightPrecipitation()
                 nexradState.draw()
+            }
+            R.id.action_simple_radar_show_clutter -> {
+                val hide = !hideClutter
+                Utility.writePrefInt(this, PREF_HIDE_CLUTTER, if (hide) 1 else 0)
+                item.isChecked = !hide
+                // the scans have to be decoded again (and the classifications downloaded), so
+                // reload the latest ones; an open loop closes like it does on refresh
+                closeLoop()
             }
             R.id.action_simple_radar_full_app -> Route(this, WX::class.java)
             else -> return super.onOptionsItemSelected(item)
@@ -354,7 +369,12 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // Radar
     //
 
-    private val showLightPrecipitation get() = Utility.readPrefInt(this, PREF_SHOW_LIGHT, 0) == 1
+    // On by default; the menu can hide echoes below MODERATE_DBZ.
+    private val showLightPrecipitation get() = Utility.readPrefInt(this, PREF_SHOW_LIGHT, 1) == 1
+
+    // Off by default ("Show birds & ground clutter" checked): hiding them downloads each scan's
+    // classification too (SimpleRadarEchoFilter), which doubles the downloads and slows loading.
+    private val hideClutter get() = Utility.readPrefInt(this, PREF_HIDE_CLUTTER, 0) == 1
 
     private fun updateLightPrecipitation() {
         nexradState.render.minimumReflectivityDbz =
@@ -384,10 +404,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
         val render = nexradState.render
         val latLon = userLatLon
         val site = nexradState.radarSite
-        FutureVoid({
-            render.constructPolygons("", true)
-            render.construct.locationDot(latLon.lat, latLon.lon, false)
-        }) {
+        scope.launch {
+            withContext(Dispatchers.IO) {
+                loadLatestScan(render, site)
+                render.construct.locationDot(latLon.lat, latLon.lon, false)
+            }
             if (!isDestroyed && !isLoopOpen) {
                 // A failed download leaves the previous file in place, which may be from another
                 // radar. Only show data whose header matches the selected site.
@@ -484,7 +505,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         neighborJob = scope.launch {
             val loaded = current.map { neighbor ->
                 async(Dispatchers.IO) {
-                    neighbor.render.constructPolygons("", true)
+                    loadLatestScan(neighbor.render, neighbor.site)
                     neighbor.takeIf { isFromSite(it.render.wxglNexradLevel3, it.site) }
                 }
             }.awaitAll().filterNotNull()
@@ -493,6 +514,38 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 nexradState.draw()
                 updateStatus()
             }
+        }
+    }
+
+    // Download and decode a radar's newest scan. With hideClutter, its classification is
+    // downloaded at the same time and the scan is decoded without birds, bugs and ground clutter
+    // (SimpleRadarEchoFilter); if the classification is missing or from another time, the scan
+    // is shown as is.
+    private suspend fun loadLatestScan(render: NexradRender, site: String) = coroutineScope {
+        val name = render.state.indexString
+        val filterFile = "simple_radar_hca_$name"
+        val filter = if (hideClutter) {
+            async(Dispatchers.IO) {
+                val latest = SimpleRadarFrames.Frame("sn.last", 0L)
+                try {
+                    if (SimpleRadarFrames.download(this@SimpleRadarActivity, site, SimpleRadarEchoFilter.PRODUCT, latest, filterFile)) {
+                        SimpleRadarEchoFilter.read(this@SimpleRadarActivity, filterFile)
+                    } else {
+                        null
+                    }
+                } finally {
+                    deleteFile(filterFile)
+                }
+            }
+        } else {
+            null
+        }
+        withContext(Dispatchers.IO) {
+            NexradDownload.getRadarFile(this@SimpleRadarActivity, "", site, PRODUCT, name)
+            val scanFile = "nids$name"
+            val header = SimpleRadarNowcast.readHeader(this@SimpleRadarActivity, scanFile)
+            render.data.radarBuffers.echoFilter = filter?.await()?.takeIf { header != null && it.matches(header) }
+            render.constructPolygons(scanFile, true)
         }
     }
 
@@ -548,62 +601,85 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // stay in the menu even after moving farther away from them.
     private fun showRadarPicker() {
         val current = nexradState.radarSite
-        val defaults = listOf(current) + defaultNeighborSites().map { it.codeName }
+        val defaults = (listOf(current) + defaultNeighborSites().map { it.codeName }).toSet()
         val sites = (RadarSites.getNearest(userLatLon, PICKER_SITE_COUNT, includeTdwr = false) +
                 (defaults + addedRadarSites).map { siteAtUserDistance(it) })
             .distinctBy { it.codeName }.sortedBy { it.distance }
+        val codes = sites.map { it.codeName }
         val dialog = BottomSheetDialog(this, R.style.SimpleRadarSheet)
         val sheet = layoutInflater.inflate(R.layout.simple_radar_picker, null)
         val list = sheet.findViewById<LinearLayout>(R.id.simple_radar_picker_list)
+        val selectAll = sheet.findViewById<MaterialButton>(R.id.simple_radar_picker_select_all)
+        val deselectAll = sheet.findViewById<MaterialButton>(R.id.simple_radar_picker_deselect_all)
+        val cards = mutableMapOf<String, MaterialCardView>()
+        fun isSelected(code: String) = isSiteVisible(code) && (code in defaults || code in addedRadarSites)
+        fun updateBulkButtons() {
+            val selectedCount = codes.count { isSelected(it) }
+            setPickerButtonEnabled(selectAll, selectedCount < codes.size)
+            setPickerButtonEnabled(deselectAll, selectedCount > 0)
+        }
+        fun select(changed: List<String>, selected: Boolean) {
+            setRadarSitesSelected(changed, selected, defaults)
+            changed.forEach { code -> cards[code]?.let { updatePickerOption(it, selected) } }
+            updateBulkButtons()
+        }
         sites.forEach { site ->
-            addPickerOption(
+            cards[site.codeName] = addPickerOption(
                 list,
                 R.drawable.ic_simple_radar_site_24dp,
                 friendlyName(site.codeName),
                 getString(R.string.simple_radar_choose_distance, site.distance),
-                isSiteVisible(site.codeName) && (site.codeName in defaults || site.codeName in addedRadarSites)
-            ) { card ->
-                val selected = !card.isChecked
-                val hidden = nexradState.render.hiddenRadarSites.toMutableSet()
-                if (selected) {
-                    hidden.remove(site.codeName)
-                    if (site.codeName !in defaults) {
-                        addedRadarSites = addedRadarSites + site.codeName
-                    }
-                } else {
-                    hidden.add(site.codeName)
-                    addedRadarSites = addedRadarSites - site.codeName
-                }
-                nexradState.render.hiddenRadarSites = hidden.toSet()
-                Utility.writePref(this, PREF_HIDDEN_SITES, hidden.sorted().joinToString(","))
-                Utility.writePref(this, PREF_ADDED_SITES, addedRadarSites.sorted().joinToString(","))
-                updatePickerOption(card, selected)
-                // Existing layers can toggle during playback. A newly added/removed site needs
-                // fresh scans and a new loop, so return to live before changing its data holders.
-                val sitesChanged = selectedNeighborSites().map { it.codeName }.toSet() !=
-                        neighbors.map { it.site }.toSet()
-                if (sitesChanged) {
-                    if (isLoopOpen) {
-                        closeLoop()
-                    } else {
-                        updateNeighbors()
-                        loadNeighbors()
-                    }
-                }
-                nexradState.draw()
-                val state = loop
-                if (isLoopOpen && state != null) {
-                    showFrameStatus(state, state.index)
-                } else {
-                    updateStatus()
-                }
-            }
+                isSelected(site.codeName)
+            ) { card -> select(listOf(site.codeName), !card.isChecked) }
         }
+        selectAll.setOnClickListener { select(codes, true) }
+        deselectAll.setOnClickListener { select(codes, false) }
+        updateBulkButtons()
         sheet.findViewById<View>(R.id.simple_radar_picker_done).setOnClickListener { dialog.dismiss() }
         dialog.setContentView(sheet)
         dialog.behavior.skipCollapsed = true
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.show()
+    }
+
+    // Show or hide picker sites, then refresh the map once (so "Select all" doesn't reload the
+    // neighbors once per site). Sites outside the default six are remembered as additions.
+    private fun setRadarSitesSelected(codes: Collection<String>, selected: Boolean, defaults: Set<String>) {
+        val hidden = nexradState.render.hiddenRadarSites.toMutableSet()
+        if (selected) {
+            hidden.removeAll(codes.toSet())
+            addedRadarSites = addedRadarSites + codes.filter { it !in defaults }
+        } else {
+            hidden.addAll(codes)
+            addedRadarSites = addedRadarSites - codes.toSet()
+        }
+        nexradState.render.hiddenRadarSites = hidden.toSet()
+        Utility.writePref(this, PREF_HIDDEN_SITES, hidden.sorted().joinToString(","))
+        Utility.writePref(this, PREF_ADDED_SITES, addedRadarSites.sorted().joinToString(","))
+        // Existing layers can toggle during playback. A newly added/removed site needs
+        // fresh scans and a new loop, so return to live before changing its data holders.
+        val sitesChanged = selectedNeighborSites().map { it.codeName }.toSet() !=
+                neighbors.map { it.site }.toSet()
+        if (sitesChanged) {
+            if (isLoopOpen) {
+                closeLoop()
+            } else {
+                updateNeighbors()
+                loadNeighbors()
+            }
+        }
+        nexradState.draw()
+        val state = loop
+        if (isLoopOpen && state != null) {
+            showFrameStatus(state, state.index)
+        } else {
+            updateStatus()
+        }
+    }
+
+    private fun setPickerButtonEnabled(button: MaterialButton, enabled: Boolean) {
+        button.isEnabled = enabled
+        button.alpha = if (enabled) 1.0f else 0.38f
     }
 
     private fun addPickerOption(
@@ -613,7 +689,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         detail: String,
         selected: Boolean,
         onPick: (MaterialCardView) -> Unit
-    ) {
+    ): MaterialCardView {
         val card = layoutInflater.inflate(R.layout.simple_radar_picker_option, list, false) as MaterialCardView
         card.findViewById<TextView>(R.id.simple_radar_option_title).text = title
         card.findViewById<TextView>(R.id.simple_radar_option_detail).text = detail
@@ -633,6 +709,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         })
         card.setOnClickListener { onPick(card) }
         list.addView(card)
+        return card
     }
 
     private fun updatePickerOption(card: MaterialCardView, selected: Boolean) {
@@ -824,13 +901,13 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 val frame = state.frames[index]
                 withContext(Dispatchers.IO) {
                     coroutineScope {
-                        launch { render.constructPolygons(frame.mainFile, true) }
+                        launch { decodeFrame(render, frame.main) }
                         state.neighbors.forEachIndexed { slot, neighbor ->
-                            val file = frame.neighborFiles[slot]
-                            if (file != null && file != state.decoded[slot]) {
+                            val file = frame.neighbors[slot]
+                            if (file != null && file.name != state.decoded[slot]) {
                                 launch {
-                                    neighbor.render.constructPolygons(file, true)
-                                    state.decoded[slot] = file
+                                    decodeFrame(neighbor.render, file)
+                                    state.decoded[slot] = file.name
                                 }
                             }
                         }
@@ -838,7 +915,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
                 }
                 // a nearby radar with no scan close to this frame's time is left out of it
                 render.mosaicLayers = state.neighbors.filterIndexed { slot, neighbor ->
-                    frame.neighborFiles[slot] != null && isFromSite(neighbor.render.wxglNexradLevel3, neighbor.site)
+                    frame.neighbors[slot] != null && isFromSite(neighbor.render.wxglNexradLevel3, neighbor.site)
                 }.map { it.layer }
             } else {
                 val forecast = state.forecast!!
@@ -868,6 +945,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
             }
             showFrameStatus(state, index)
         }
+    }
+
+    private fun decodeFrame(render: NexradRender, file: FrameFile) {
+        render.data.radarBuffers.echoFilter = file.filter
+        render.constructPolygons(file.name, true)
     }
 
     private fun updateTimeline(state: LoopState) {
@@ -922,14 +1004,15 @@ class SimpleRadarActivity : VideoRecordActivity() {
         loopNeighbors: List<Neighbor>,
         frames: List<LoopFrame>
     ): SimpleRadarNowcast.Forecast? = try {
-        val radars = listOf(
-            SimpleRadarNowcast.RadarFiles(RadarSites.getLatLon(site), frames.map { it.mainFile })
-        ) + loopNeighbors.mapIndexed { slot, neighbor ->
-            SimpleRadarNowcast.RadarFiles(
-                RadarSites.getLatLon(neighbor.site),
-                frames.mapNotNull { it.neighborFiles[slot] }
-            )
-        }
+        fun radarFiles(site: String, files: List<FrameFile>) = SimpleRadarNowcast.RadarFiles(
+            RadarSites.getLatLon(site),
+            files.map { it.name },
+            files.mapNotNull { file -> file.filter?.let { file.name to it } }.toMap()
+        )
+        val radars = listOf(radarFiles(site, frames.map { it.main })) +
+                loopNeighbors.mapIndexed { slot, neighbor ->
+                    radarFiles(neighbor.site, frames.mapNotNull { it.neighbors[slot] })
+                }
         SimpleRadarNowcast.forecast(applicationContext, radars, System.currentTimeMillis())
     } catch (e: CancellationException) {
         throw e
@@ -977,9 +1060,11 @@ class SimpleRadarActivity : VideoRecordActivity() {
     }
 
     // List the main radar's frames from the last hour, match each nearby radar's frames to them
-    // by time, and download everything (one download stream per radar).
+    // by time, and download everything (per radar, one download stream for the scans and, with
+    // hideClutter, one for their classifications).
     private suspend fun downloadLoop(site: String, loopNeighbors: List<Neighbor>): List<LoopFrame> =
         coroutineScope {
+            val withFilters = hideClutter
             val now = System.currentTimeMillis()
             val mainFrames = SimpleRadarFrames.thin(
                 SimpleRadarFrames.list(site, PRODUCT, now - LOOP_MS),
@@ -995,36 +1080,62 @@ class SimpleRadarActivity : VideoRecordActivity() {
                     mainFrames.map { SimpleRadarFrames.closest(available, it.timeMillis, FRAME_MATCH_MS) }
                 }
             }.awaitAll()
-            val mainFiles = async {
-                mainFrames.map { frame ->
-                    val name = "simple_radar_main_" + frame.name
-                    name.takeIf { SimpleRadarFrames.download(this@SimpleRadarActivity, site, PRODUCT, frame, it) }
-                }
-            }
+            val mainFiles = async { downloadFrames(site, mainFrames, since, "simple_radar_main_", withFilters) }
             val neighborFiles = loopNeighbors.mapIndexed { slot, neighbor ->
-                async {
-                    // several main frames can share one neighbor frame; download it once
-                    val saved = mutableMapOf<String, String?>()
-                    matches[slot].map { frame ->
-                        frame?.let {
-                            saved.getOrPut(it.name) {
-                                val name = "simple_radar_${slot}_" + it.name
-                                name.takeIf { n -> SimpleRadarFrames.download(this@SimpleRadarActivity, neighbor.site, PRODUCT, it, n) }
-                            }
-                        }
-                    }
-                }
+                async { downloadFrames(neighbor.site, matches[slot], since, "simple_radar_${slot}_", withFilters) }
             }
             val main = mainFiles.await()
             val nearby = neighborFiles.awaitAll()
-            val allFiles = (main + nearby.flatten()).filterNotNull().distinct()
+            val allFiles = (main + nearby.flatten()).mapNotNull { it?.name }.distinct()
             withContext(Dispatchers.Main) { frameFiles = allFiles }
             mainFrames.indices.mapNotNull { index ->
                 main[index]?.let { mainFile ->
-                    val scanTime = SimpleRadarNowcast.readHeader(this@SimpleRadarActivity, mainFile)?.timeMillis
+                    val scanTime = SimpleRadarNowcast.readHeader(this@SimpleRadarActivity, mainFile.name)?.timeMillis
                     LoopFrame(scanTime ?: mainFrames[index].timeMillis, mainFile, nearby.map { it[index] })
                 }
             }
+        }
+
+    // Download one radar's loop frames (null: no frame at that time) and, withFilters, the
+    // classification of each to filter it with. Frames repeated in the list are downloaded once.
+    private suspend fun downloadFrames(
+        site: String,
+        frames: List<SimpleRadarFrames.Frame?>,
+        sinceMillis: Long,
+        prefix: String,
+        withFilters: Boolean
+    ): List<FrameFile?> = coroutineScope {
+        val unique = frames.filterNotNull().distinctBy { it.name }
+        val filters = if (!withFilters) null else async {
+            val classified = SimpleRadarFrames.list(site, SimpleRadarEchoFilter.PRODUCT, sinceMillis)
+            unique.associate { frame ->
+                frame.name to SimpleRadarFrames.closest(classified, frame.timeMillis, CLASSIFICATION_MATCH_MS)
+                    ?.let { downloadFilter(site, it, prefix + frame.name + "_hca") }
+            }
+        }
+        val names = unique.associate { frame ->
+            val name = prefix + frame.name
+            frame.name to name.takeIf { SimpleRadarFrames.download(this@SimpleRadarActivity, site, PRODUCT, frame, it) }
+        }
+        val found = filters?.await().orEmpty()
+        val files = unique.associate { frame ->
+            frame.name to names[frame.name]?.let { name ->
+                val header = SimpleRadarNowcast.readHeader(this@SimpleRadarActivity, name)
+                FrameFile(name, found[frame.name]?.takeIf { header != null && it.matches(header) })
+            }
+        }
+        frames.map { frame -> frame?.let { files[it.name] } }
+    }
+
+    private fun downloadFilter(site: String, frame: SimpleRadarFrames.Frame, target: String): SimpleRadarEchoFilter? =
+        try {
+            if (SimpleRadarFrames.download(this, site, SimpleRadarEchoFilter.PRODUCT, frame, target)) {
+                SimpleRadarEchoFilter.read(this, target)
+            } else {
+                null
+            }
+        } finally {
+            deleteFile(target)
         }
 
     private fun deleteFrameFiles() {

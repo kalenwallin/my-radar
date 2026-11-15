@@ -134,10 +134,17 @@ internal object SimpleRadarNowcast {
         }
 
         fun centerAzimuthRadians(radial: Int): Double = Math.toRadians(centerAzimuth[radial].toDouble())
+
+        fun centerAzimuthDegrees(radial: Int): Float = centerAzimuth[radial]
     }
 
-    // a radar's files from the loop (any order) and where the radar should be
-    class RadarFiles(val siteLatLon: LatLon, val files: List<String>)
+    // a radar's files from the loop (any order), where the radar should be, and the echo filter
+    // for each file that has one (SimpleRadarEchoFilter)
+    class RadarFiles(
+        val siteLatLon: LatLon,
+        val files: List<String>,
+        val filters: Map<String, SimpleRadarEchoFilter> = mapOf()
+    )
 
     // validTimes[step]; scans[radar] is the scan each radar's frames were made from (null if
     // that radar has no forecast); frames[step][radar] the forecast values, same layout as Scan.data
@@ -153,7 +160,8 @@ internal object SimpleRadarNowcast {
     // Reading files
     //
 
-    fun readHeader(context: Context, fileName: String): Header? = try {
+    // productCode: the product the file has to be (base reflectivity unless given)
+    fun readHeader(context: Context, fileName: String, productCode: Int = PRODUCT_CODE): Header? = try {
         val file = UCARRandomAccessFile(UtilityIO.getFilePath(context, fileName))
         try {
             file.bigEndian = true
@@ -164,11 +172,11 @@ internal object SimpleRadarNowcast {
             val lat = file.readInt() / 1000.0
             val lon = file.readInt() / 1000.0
             file.readUnsignedShort() // radar height
-            val productCode = file.readUnsignedShort()
+            val fileProductCode = file.readUnsignedShort()
             file.skipBytes(8) // operational mode, VCP, sequence number, volume scan number
             val date = file.readUnsignedShort()
             val time = file.readInt()
-            if (productCode == PRODUCT_CODE) {
+            if (fileProductCode == productCode) {
                 Header(lat, lon, ((date - 1).toLong() * 60 * 60 * 24 + time) * 1000)
             } else {
                 null
@@ -181,7 +189,8 @@ internal object SimpleRadarNowcast {
         null
     }
 
-    private fun readScan(context: Context, fileName: String, header: Header): Scan? = try {
+    // Any 8-bit radial product (the echo filter reads its classification product with this too).
+    fun readScan(context: Context, fileName: String, header: Header): Scan? = try {
         UtilityIO.uncompress(context, fileName).use { input ->
             // same layout NexradDecodeEightBit reads
             input.skipBytes(20)
@@ -262,13 +271,16 @@ internal object SimpleRadarNowcast {
             if (nowMillis - mainLatest.timeMillis > MAX_SCAN_AGE_MINUTES * 60_000L) {
                 return@withContext null
             }
-            // decode the scans in each chain; radars whose newest scan is far off the main radar's are left out
-            val scans = chains.map { chain ->
+            // decode the scans in each chain (without non-weather echoes, so they're neither
+            // tracked nor moved); radars whose newest scan is far off the main radar's are left out
+            val scans = chains.mapIndexed { radar, chain ->
                 async {
                     if (chain.isEmpty() || abs(chain[0].second.timeMillis - mainLatest.timeMillis) > MATCH_MINUTES * 60_000L) {
                         listOf()
                     } else {
-                        chain.map { (file, header) -> readScan(context, file, header) }
+                        chain.map { (file, header) ->
+                            readScan(context, file, header)?.also { radars[radar].filters[file]?.clear(it) }
+                        }
                             .takeWhile { it != null }
                             .filterNotNull()
                     }

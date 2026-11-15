@@ -50,9 +50,12 @@
     <string name="simple_radar_refresh">Refresh</string>
     <string name="simple_radar_choose">Choose radars</string>
     <string name="simple_radar_show_light">Show light precipitation</string>
+    <string name="simple_radar_show_clutter">Show birds &amp; ground clutter</string>
     <string name="simple_radar_choose_title">Choose radars</string>
     <string name="simple_radar_choose_subtitle">Nearby radars are selected by default. Scroll to select more radars for the map.</string>
     <string name="simple_radar_choose_done">Done</string>
+    <string name="simple_radar_choose_select_all">Select all</string>
+    <string name="simple_radar_choose_deselect_all">Deselect all</string>
     <string name="simple_radar_none_selected">No radars selected · tap the title to choose</string>
     <string name="simple_radar_choose_distance">%1$d mi away</string>
     <string name="simple_radar_full_app">Open full app</string>

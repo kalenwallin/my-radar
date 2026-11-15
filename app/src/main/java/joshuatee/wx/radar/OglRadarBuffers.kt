@@ -41,6 +41,10 @@ class OglRadarBuffers(var bgColor: Int) : OglBuffers() {
     var reflectivityBuffer: ByteBuffer = ByteBuffer.allocate(0)
         private set
 
+    // Simple radar: echoes this hides are decoded as "no echo". Set before each decode.
+    @Volatile
+    internal var echoFilter: SimpleRadarEchoFilter? = null
+
     val colormap: ColorPalette
         get() = ColorPalette.colorMap[productCode.toInt()]!!
 

@@ -16,6 +16,11 @@
         android:title="@string/simple_radar_show_light"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_simple_radar_show_clutter"
+        android:checkable="true"
+        android:title="@string/simple_radar_show_clutter"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_simple_radar_full_app"
         android:title="@string/simple_radar_full_app"
         app:showAsAction="never" />

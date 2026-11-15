@@ -44,9 +44,13 @@ internal object NexradDecodeEightBit {
             var angleNext = 0.0f
             var angle0 = 0.0f
             val numberOfRadials = radarBuffers.numberOfRadials
+            val echoFilter = radarBuffers.echoFilter
             for (radialNumber in 0 until numberOfRadials) {
                 val numberOfRleHalfWords = dataInputStream.readUnsignedShort()
-                val angle = 450.0f - dataInputStream.readUnsignedShort() / 10.0f
+                val azimuth = dataInputStream.readUnsignedShort() / 10.0f
+                val angle = 450.0f - azimuth
+                // compass azimuth at the middle of the radial (base reflectivity radials are 1°)
+                val middleAzimuth = azimuth + 0.5f
                 dataInputStream.skipBytes(2)
                 if (radialNumber < numberOfRadials - 1) {
                     dataInputStream.mark(100000)
@@ -70,7 +74,10 @@ internal object NexradDecodeEightBit {
                 val angleCos = cos(angle / M_180_DIV_PI)
                 val angleSin = sin(angle / M_180_DIV_PI)
                 for (bin in 0 until numberOfRleHalfWords) {
-                    val curLevel = (dataInputStream.readUnsignedByte() and 0xFF).toByte()
+                    var curLevel = (dataInputStream.readUnsignedByte() and 0xFF).toByte()
+                    if (echoFilter != null && echoFilter.hides(middleAzimuth, bin)) {
+                        curLevel = 0
+                    }
                     if (bin == 0) {
                         level = curLevel
                     }

@@ -152,7 +152,7 @@ object NexradRenderRadar {
                 totalBins = NexradRaster.create(data.radarBuffers, wxglNexradLevel3.binWord)
             } else if (!state.product.contains("L2")) {
                 totalBins = if (!fourBitProducts.contains(data.radarBuffers.productCode)) {
-                    if (!RadarPreferences.useJni || data.radarBuffers.captureReflectivity || data.radarBuffers.productCode.toInt() == 2153 || data.radarBuffers.productCode.toInt() == 2154)
+                    if (!RadarPreferences.useJni || data.radarBuffers.captureReflectivity || data.radarBuffers.echoFilter != null || data.radarBuffers.productCode.toInt() == 2153 || data.radarBuffers.productCode.toInt() == 2154)
                         NexradDecodeEightBit.andCreateRadials(context, data.radarBuffers)
                     else {
                         Jni.decode8BitAndGenRadials(

@@ -32,10 +32,37 @@
         android:textColor="#B3FFFFFF"
         android:textSize="14sp" />
 
+    <!-- start padding + the button's own inset lines the text up with the title -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/simple_radar_picker_select_all"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/simple_radar_choose_select_all"
+            android:textColor="#3DDC84" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/simple_radar_picker_deselect_all"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/simple_radar_choose_deselect_all"
+            android:textColor="#3DDC84" />
+    </LinearLayout>
+
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:layout_weight="1"
         android:paddingStart="16dp"
         android:paddingEnd="16dp">
