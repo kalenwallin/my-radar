@@ -220,6 +220,10 @@ class SimpleRadarActivity : VideoRecordActivity() {
     // where the user is: GPS when allowed, otherwise the location saved in the full app's settings (west longitudes negative)
     private lateinit var userLatLon: LatLon
     private var userMovedMap = false
+
+    // userMovedMap as it was before the latest touch, so a plain tap can put it back
+    private var userMovedMapBeforeTouch = false
+    private var alertTapJob: Job? = null
     private var latestScanMillis = 0L
     private var loadFailed = false
     private var warningUrl = ""
@@ -277,6 +281,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
             toolbar = Toolbar(this@SimpleRadarActivity)
             toolbarBottom = Toolbar(this@SimpleRadarActivity)
             simpleGestures = true
+            onSimpleTap = ::onMapTap
         }
         nexradState.render.state.showGpsDot = true
         nexradState.product = PRODUCT
@@ -1267,12 +1272,12 @@ class SimpleRadarActivity : VideoRecordActivity() {
 
     // Storm-based warnings first (they are the most urgent), then watches / zone-based warnings.
     private fun bannerFor(latLon: LatLon): BannerInfo? {
-        findWarningAt(latLon)?.let { (type, warning) ->
+        warningsAt(latLon, bannerWarnings).firstOrNull()?.let { (polygonWarning, warning) ->
             return BannerInfo(
                 warning.event,
                 warning.url,
                 formatExpires(warning.expires),
-                bannerColors[type] ?: Color.rgb(198, 40, 40)
+                bannerColors[polygonWarning.type] ?: Color.rgb(198, 40, 40)
             )
         }
         areaAlerts.alertAt(latLon)?.let {
@@ -1358,22 +1363,17 @@ class SimpleRadarActivity : VideoRecordActivity() {
         alertKey.visibility = View.VISIBLE
     }
 
-    private fun findWarningAt(latLon: LatLon): Pair<PolygonWarningType, ObjectWarning>? {
-        for (type in bannerWarnings) {
-            val polygonWarning = PolygonWarning.byType[type] ?: continue
-            if (!polygonWarning.isEnabled) {
-                continue
-            }
-            val match = ObjectWarning.parseJson(polygonWarning.getData()).firstOrNull {
+    // Current storm-based warnings of the given types (those turned on) that cover latLon.
+    private fun warningsAt(
+        latLon: LatLon,
+        types: Collection<PolygonWarningType>
+    ): List<Pair<PolygonWarning, ObjectWarning>> =
+        types.mapNotNull { PolygonWarning.byType[it] }.filter { it.isEnabled }.flatMap { polygonWarning ->
+            ObjectWarning.parseJson(polygonWarning.getData()).filter {
                 val polygon = it.getPolygonAsLatLons(1)
                 it.isCurrent && polygon.isNotEmpty() && ExternalPolygon.polygonContainsPoint(latLon, polygon)
-            }
-            if (match != null) {
-                return Pair(type, match)
-            }
+            }.map { Pair(polygonWarning, it) }
         }
-        return null
-    }
 
     // ObjectWarning trims "2026-11-14T17:59:00-06:00" to "2026-11-14 17:59", the local time where
     // the warning is (which is where the user is). Offsets it doesn't trim (e.g. -10:00) stay intact.
@@ -1391,11 +1391,99 @@ class SimpleRadarActivity : VideoRecordActivity() {
         return formatUntil(millis)
     }
 
-    // Long press on a warning outline or a shaded county opens that alert, like the full radar's
-    // long-press menu. Every other touch counts as the user moving the map.
+    //
+    // Tap a warning outline or a shaded county to read the alert
+    //
+
+    private class AlertInfo(
+        val event: String,
+        val color: Int,
+        val until: String,
+        val url: String,
+        val text: SimpleRadarAlerts.AlertText?
+    )
+
+    private fun onMapTap(latLon: LatLon) {
+        // the touch that ended in this tap was counted as moving the map
+        userMovedMap = userMovedMapBeforeTouch
+        alertTapJob?.cancel()
+        alertTapJob = scope.launch {
+            val found = withContext(Dispatchers.Default) { alertsAt(latLon) }
+            if (found.isNotEmpty() && !isFinishing && !isDestroyed) {
+                showAlertSheet(found)
+            }
+        }
+    }
+
+    // Everything in effect at latLon: storm-based warnings (the most urgent, and the ones on the
+    // banner first), then watches / zone-based warnings.
+    private fun alertsAt(latLon: LatLon): List<AlertInfo> {
+        val types = (bannerWarnings + PolygonWarning.byType.keys).distinct()
+        return warningsAt(latLon, types).map { (polygonWarning, warning) ->
+            AlertInfo(
+                warning.event,
+                polygonWarning.color,
+                formatExpires(warning.expires),
+                warning.url,
+                SimpleRadarAlerts.AlertText.find(polygonWarning.getData(), warning.url)
+            )
+        } + areaAlerts.alertsAt(latLon).map {
+            AlertInfo(it.kind.event, it.kind.color, formatUntil(it.endsMillis), it.url, it.text)
+        }
+    }
+
+    private fun showAlertSheet(alerts: List<AlertInfo>) {
+        val dialog = BottomSheetDialog(this, R.style.SimpleRadarSheet)
+        val sheet = layoutInflater.inflate(R.layout.simple_radar_alert_sheet, null)
+        val list = sheet.findViewById<LinearLayout>(R.id.simple_radar_alert_list)
+        alerts.forEachIndexed { index, alert -> addAlertItem(list, alert, isFirst = index == 0) }
+        sheet.findViewById<View>(R.id.simple_radar_alert_close).setOnClickListener { dialog.dismiss() }
+        dialog.setContentView(sheet)
+        dialog.behavior.skipCollapsed = true
+        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        dialog.show()
+    }
+
+    private fun addAlertItem(list: LinearLayout, alert: AlertInfo, isFirst: Boolean) {
+        val item = layoutInflater.inflate(R.layout.simple_radar_alert_item, list, false)
+        fun setText(id: Int, text: String) {
+            val view = item.findViewById<TextView>(id)
+            view.text = text
+            view.visibility = if (text == "") View.GONE else View.VISIBLE
+        }
+        item.findViewById<View>(R.id.simple_radar_alert_divider).visibility = if (isFirst) View.GONE else View.VISIBLE
+        // "■ Winter Storm Warning", the square in the map color like the key
+        val title = SpannableStringBuilder("■ ").append(alert.event)
+        title.setSpan(ForegroundColorSpan(alert.color), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        item.findViewById<TextView>(R.id.simple_radar_alert_title).text = title
+        val until = if (alert.until == "") "" else getString(R.string.simple_radar_alert_until, alert.until)
+        val text = alert.text
+        setText(
+            R.id.simple_radar_alert_meta,
+            listOf(until, text?.sender ?: "").filter { it != "" }.joinToString(" · ")
+        )
+        setText(R.id.simple_radar_alert_area, text?.area ?: "")
+        setText(R.id.simple_radar_alert_headline, text?.headline ?: "")
+        setText(
+            R.id.simple_radar_alert_description,
+            text?.description?.ifEmpty { null } ?: getString(R.string.simple_radar_alert_no_text)
+        )
+        setText(R.id.simple_radar_alert_instruction, text?.instruction ?: "")
+        item.findViewById<View>(R.id.simple_radar_alert_instruction_label).visibility =
+            if (text?.instruction.isNullOrEmpty()) View.GONE else View.VISIBLE
+        item.findViewById<View>(R.id.simple_radar_alert_full).setOnClickListener {
+            Route.hazard(this, alert.url)
+        }
+        list.addView(item)
+    }
+
+    // Long press on a warning outline or a shaded county opens that alert's full page, like the
+    // full radar's long-press menu. Every other touch counts as the user moving the map (a plain
+    // tap is un-counted in onMapTap).
     private val changeListener = object : NexradRenderSurfaceView.OnProgressChangeListener {
         override fun onProgressChanged(progress: Int, idx: Int, idxInt: Int) {
             if (progress == 50000) {
+                userMovedMapBeforeTouch = userMovedMap
                 userMovedMap = true
             } else {
                 val latLon = nexradState.surface.latLon

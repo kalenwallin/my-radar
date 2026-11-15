@@ -73,8 +73,51 @@ internal class SimpleRadarAlerts(private val context: Context) {
         val kind: Kind,
         val url: String,
         val endsMillis: Long,
+        val text: AlertText,
         val rings: List<List<LatLon>>
     )
+
+    // What an alert says, from the "properties" of an api.weather.gov alert.
+    class AlertText(
+        val headline: String,
+        val area: String,
+        val sender: String,
+        val description: String,
+        val instruction: String
+    ) {
+        companion object {
+            fun from(properties: JSONObject) = AlertText(
+                // "...WINTER STORM WARNING REMAINS IN EFFECT UNTIL 6 AM CST SATURDAY..."
+                properties.optJSONObject("parameters")?.optJSONArray("NWSheadline")?.optString(0, "") ?: "",
+                string(properties, "areaDesc"),
+                string(properties, "senderName"),
+                reflow(string(properties, "description")),
+                reflow(string(properties, "instruction"))
+            )
+
+            // The text of one alert (by its url / id) in a downloaded alert list, e.g. the
+            // storm-based warnings wX keeps in PolygonWarning.
+            fun find(alertsJson: String, url: String): AlertText? = try {
+                val features = JSONObject(alertsJson).optJSONArray("features")
+                (0 until (features?.length() ?: 0))
+                    .map { features!!.getJSONObject(it) }
+                    .firstOrNull { it.optString("id") == url }
+                    ?.optJSONObject("properties")
+                    ?.let(::from)
+            } catch (e: Exception) {
+                UtilityLog.handleException(e)
+                null
+            }
+
+            // optString gives "null" for a JSON null
+            fun string(properties: JSONObject, name: String): String =
+                if (properties.isNull(name)) "" else properties.optString(name, "")
+
+            // NWS text is hard-wrapped at ~69 columns; keep the paragraphs, drop the wrapping
+            private fun reflow(text: String): String = text.trim().split(Regex("\\n\\s*\\n"))
+                .joinToString("\n\n") { it.replace(Regex("\\s*\\n\\s*"), " ").trim() }
+        }
+    }
 
     companion object {
         private const val ALERTS_URL = "https://api.weather.gov/alerts/active?event="
@@ -130,7 +173,7 @@ internal class SimpleRadarAlerts(private val context: Context) {
             }.awaitAll().toMap()
         }
         alerts = parsed.map { (alert, codes) ->
-            AreaAlert(alert.kind, alert.url, alert.endsMillis, codes.flatMap { shapes[it] ?: listOf() })
+            AreaAlert(alert.kind, alert.url, alert.endsMillis, alert.text, codes.flatMap { shapes[it] ?: listOf() })
         }.filter { it.rings.isNotEmpty() }.sortedBy { it.kind.ordinal }
         version += 1
         lastRefresh = now
@@ -148,7 +191,9 @@ internal class SimpleRadarAlerts(private val context: Context) {
             if (properties.optString("status") != "Actual" || properties.optString("messageType") == "Cancel") {
                 continue
             }
-            val ends = parseTime(properties.optString("ends", "").ifEmpty { properties.optString("expires", "") })
+            val ends = parseTime(
+                AlertText.string(properties, "ends").ifEmpty { AlertText.string(properties, "expires") }
+            )
             if (ends != 0L && ends < now) {
                 continue
             }
@@ -156,7 +201,9 @@ internal class SimpleRadarAlerts(private val context: Context) {
             val codes = (0 until ugc.length()).map { ugc.getString(it) }
                 .filter { it.length == 6 && it.substring(0, 2) in states && (it[2] == 'C' || it[2] == 'Z') }
             if (codes.isNotEmpty()) {
-                result.add(Pair(AreaAlert(kind, feature.optString("id"), ends, listOf()), codes))
+                result.add(
+                    Pair(AreaAlert(kind, feature.optString("id"), ends, AlertText.from(properties), listOf()), codes)
+                )
             }
         }
         return result
@@ -273,7 +320,10 @@ internal class SimpleRadarAlerts(private val context: Context) {
     //
 
     // The most serious alert whose area contains latLon (west longitudes negative).
-    fun alertAt(latLon: LatLon): AreaAlert? = alerts.lastOrNull { alert ->
+    fun alertAt(latLon: LatLon): AreaAlert? = alertsAt(latLon).firstOrNull()
+
+    // Every alert whose area contains latLon, most serious first.
+    fun alertsAt(latLon: LatLon): List<AreaAlert> = alerts.asReversed().filter { alert ->
         alert.rings.any { ExternalPolygon.polygonContainsPoint(latLon, it) }
     }
 

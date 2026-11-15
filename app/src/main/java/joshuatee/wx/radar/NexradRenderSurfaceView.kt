@@ -56,8 +56,9 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
     var toolbarBottom: Toolbar? = null
     var archiveMode = false
 
-    // simple radar: a single tap does nothing instead of zooming out
+    // simple radar: a single tap reports where it landed instead of zooming out
     var simpleGestures = false
+    var onSimpleTap: ((LatLon) -> Unit)? = null
 
     //    private var toolbarsHidden = false
     private var mScaleFactor = 1.0f
@@ -192,6 +193,14 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
                 toolbarBottom!!.visibility = VISIBLE
             }
         }
+        updateTouchLatLon(event)
+        wxglRender.state.closestRadarSites =
+            RadarSites.getNearest(LatLon(newY, newX * -1.0), 5)
+        listener?.onProgressChanged(index, index, idxInt)
+    }
+
+    // work out where on the map the touch is; read it back with latLon
+    private fun updateTouchLatLon(event: MotionEvent) {
         density = (wxglRender.state.ortInt * 2.0f) / width
         xPos = event.x
         yPos = event.y
@@ -207,9 +216,6 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
         val test2 = 180.0 / PI * log(tan(PI / 4.0 + centerX * (PI / 180.0) / 2.0), E)
         newY = test2 + (-1.0 * wxglRender.state.y / mScaleFactor + diffY) / ppd
         newY = (180.0 / PI * (2.0 * atan(exp(newY * PI / 180.0)) - PI / 2.0))
-        wxglRender.state.closestRadarSites =
-            RadarSites.getNearest(LatLon(newY, newX * -1.0), 5)
-        listener?.onProgressChanged(index, index, idxInt)
     }
 
     // API34 changed first arg to Optional
@@ -420,6 +426,8 @@ class NexradRenderSurfaceView : GLSurfaceView, GestureDetector.OnGestureListener
 
     override fun onSingleTapConfirmed(event: MotionEvent): Boolean {
         if (simpleGestures) {
+            updateTouchLatLon(event)
+            onSimpleTap?.invoke(latLon)
             return true
         }
         mScaleFactor /= 2.0f
