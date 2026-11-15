@@ -1,0 +1,35 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "radar-deployment-notifications",
+  "main": "index.ts",
+  "account_id": "237d967ddf37a3b1587e673236320925",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "secrets": {
+    "required": ["DISCORD_WEBHOOK_URL"]
+  },
+  "vars": {
+    "ACCOUNT_ID": "237d967ddf37a3b1587e673236320925",
+    "WORKER_NAME": "radar-web",
+    "BRANCH": "master"
+  },
+  "queues": {
+    "consumers": [
+      {
+        "queue": "radar-deployments",
+        "max_batch_size": 1,
+        "max_batch_timeout": 1,
+        "max_retries": 5,
+        "dead_letter_queue": "radar-deployments-failed"
+      }
+    ]
+  }
+}

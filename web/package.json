@@ -11,7 +11,10 @@
     "build": "npm run geo && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "notifications:test": "node --test deployment-notifications/index.test.mjs",
+    "notifications:typecheck": "tsc --noEmit -p deployment-notifications/tsconfig.json",
+    "notifications:deploy": "wrangler deploy -c deployment-notifications/wrangler.jsonc"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.46",
@@ -22,6 +25,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.26.0",
+    "@cloudflare/workers-types": "5.20261115.1",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

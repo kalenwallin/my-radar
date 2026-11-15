@@ -17,6 +17,10 @@ npm run dev      # http://localhost:3000 (or the next free port)
 npm run deploy   # build and publish to radar.kalenwallin.com
 ```
 
+Cloudflare Workers Builds also builds and deploys `master` when the web app or its
+shared raw map data changes. Build starts and results are posted to Discord;
+see [deployment notifications](deployment-notifications/README.md).
+
 `npm run geo` (run by dev and build) converts the map lines in `../app/src/main/res/raw`
 into `public/geo`. `node scripts/gen-sites.mjs` regenerates the radar site table from
 `RadarSites.kt`.
