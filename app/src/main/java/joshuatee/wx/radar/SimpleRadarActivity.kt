@@ -589,23 +589,35 @@ class SimpleRadarActivity : VideoRecordActivity() {
             }
         }
 
-    // Download and decode the latest scan from each nearby radar, then draw the ones that worked.
+    // Download and decode the latest scan from each nearby radar. The downloads run side by side
+    // and each radar is drawn as soon as its scan is in, so a slow one doesn't hold back the rest.
     private fun loadNeighbors() {
         val current = neighbors
         neighborJob?.cancel()
         neighborJob = scope.launch {
-            val loaded = current.map { neighbor ->
-                async(Dispatchers.IO) {
-                    loadLatestScan(neighbor.render, neighbor.site)
-                    neighbor.takeIf { isFromSite(it.render.wxglNexradLevel3, it.site) }
+            current.forEach { neighbor ->
+                launch {
+                    val loaded = withContext(Dispatchers.IO) {
+                        loadLatestScan(neighbor.render, neighbor.site)
+                        isFromSite(neighbor.render.wxglNexradLevel3, neighbor.site)
+                    }
+                    if (!isLoopOpen && neighbors === current) {
+                        showNeighbor(current, neighbor, loaded)
+                    }
                 }
-            }.awaitAll().filterNotNull()
-            if (!isLoopOpen && neighbors === current) {
-                nexradState.render.mosaicLayers = loaded.map { it.layer }
-                nexradState.draw()
-                updateStatus()
             }
         }
+    }
+
+    // Add a nearby radar to the map (or take it off if its scan couldn't be loaded), keeping the
+    // others as they are and the draw order farthest first.
+    private fun showNeighbor(current: List<Neighbor>, neighbor: Neighbor, loaded: Boolean) {
+        val shown = nexradState.render.mosaicLayers.toSet()
+        nexradState.render.mosaicLayers = current
+            .filter { if (it === neighbor) loaded else it.layer in shown }
+            .map { it.layer }
+        nexradState.draw()
+        updateStatus()
     }
 
     // Download and decode a radar's newest scan. With hideClutter, its classification is
@@ -1270,10 +1282,16 @@ class SimpleRadarActivity : VideoRecordActivity() {
             statusView.setTextColor(Color.argb(242, 255, 255, 255))
             return
         }
-        if (loadFailed || latestScanMillis == 0L) {
+        if (loadFailed) {
             statusView.text =
                 getString(R.string.simple_radar_unavailable, friendlyName(nexradState.radarSite))
             statusView.setTextColor(Color.rgb(255, 183, 77))
+            return
+        }
+        // nearby radars can arrive before the main one; that isn't a failure
+        if (latestScanMillis == 0L) {
+            statusView.text = getString(R.string.simple_radar_loading)
+            statusView.setTextColor(Color.argb(242, 255, 255, 255))
             return
         }
         val minutes = ((System.currentTimeMillis() - latestScanMillis) / 60000).toInt()
