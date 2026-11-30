@@ -13,6 +13,8 @@ export type Scan = {
   header: Header
   radials: number
   bins: number
+  // length of each range bin
+  binKm: number
   // values[radial * bins + bin]
   data: Uint8Array
   // tenths of a degree of compass azimuth -> the radial covering it
@@ -87,7 +89,7 @@ export function readScan(bytes: Uint8Array, productCode: number): Scan | null {
       widths[radial] = width > 0 && width <= 5 ? width : 1
       centerAzimuth[radial] = (azimuths[radial] + widths[radial] / 2) % 360
     }
-    return { header, radials, bins, data, azimuthIndex: azimuthTable(azimuths, widths), centerAzimuth }
+    return { header, radials, bins, binKm: 1, data, azimuthIndex: azimuthTable(azimuths, widths), centerAzimuth }
   } catch {
     return null
   }
@@ -120,9 +122,9 @@ function azimuthTable(azimuths: Float32Array, widths: Float32Array): Uint16Array
   return out
 }
 
-// value at a point x km east and y km north of the radar (0 = no echo); bins are 1 km
+// value at a point x km east and y km north of the radar (0 = no echo)
 export function valueAt(scan: Scan, x: number, y: number): number {
-  const bin = Math.floor(Math.sqrt(x * x + y * y))
+  const bin = Math.floor(Math.sqrt(x * x + y * y) / scan.binKm)
   if (bin >= scan.bins) {
     return 0
   }
@@ -131,6 +133,34 @@ export function valueAt(scan: Scan, x: number, y: number): number {
     azimuth += 360
   }
   return scan.data[scan.azimuthIndex[Math.floor(azimuth * 10) % 3600] * scan.bins + bin]
+}
+
+// The same scan with COARSE_BINS range bins merged into each one, a quarter of the memory: enough
+// for radars far from the middle of the map. A merged bin has an echo when at least half of its
+// bins do.
+const COARSE_BINS = 4
+
+export function coarsen(scan: Scan): Scan {
+  const bins = Math.floor(scan.bins / COARSE_BINS)
+  const data = new Uint8Array(scan.radials * bins)
+  for (let radial = 0; radial < scan.radials; radial++) {
+    for (let bin = 0; bin < bins; bin++) {
+      const start = radial * scan.bins + bin * COARSE_BINS
+      let sum = 0
+      let echoes = 0
+      for (let i = start; i < start + COARSE_BINS; i++) {
+        // 0 and 1 are no echo and range folded
+        if (scan.data[i] >= 2) {
+          sum += scan.data[i]
+          echoes += 1
+        }
+      }
+      if (echoes * 2 >= COARSE_BINS) {
+        data[radial * bins + bin] = Math.round(sum / echoes)
+      }
+    }
+  }
+  return { ...scan, bins, binKm: scan.binKm * COARSE_BINS, data }
 }
 
 // Rows of the picture the renderer draws: one per half degree of compass azimuth.

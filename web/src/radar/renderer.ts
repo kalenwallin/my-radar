@@ -14,8 +14,8 @@ import { buildPalette } from './palette.ts'
 export type GeoLayer = 'state' | 'county' | 'highway'
 export type ImageryKind = 'aerial' | 'clouds'
 
-// one radar's picture: GRID_ROWS rows (half degrees of compass azimuth) of `bins` 1 km bins
-export type RadarPicture = { lat: number; lon: number; bins: number; grid: Uint8Array }
+// one radar's picture: GRID_ROWS rows (half degrees of compass azimuth) of `bins` bins
+export type RadarPicture = { lat: number; lon: number; bins: number; binKm: number; grid: Uint8Array }
 
 export type OutlinedShape = { color: Rgb; rings: Float64Array[] }
 
@@ -116,28 +116,29 @@ const RADAR_VS = `#version 300 es
 ${VIEW_GLSL}
 uniform vec2 u_site;
 uniform float u_worldPerKm;
-uniform float u_bins;
+uniform float u_rangeKm;
 in vec2 a_corner;
 out vec2 v_km;
 void main() {
-  v_km = a_corner * u_bins;
+  v_km = a_corner * u_rangeKm;
   gl_Position = project(u_site + v_km * u_worldPerKm);
 }`
 const RADAR_FS = `#version 300 es
 precision highp float;
 uniform sampler2D u_scan;
 uniform sampler2D u_palette;
-uniform float u_bins;
+uniform float u_rangeKm;
+uniform float u_binKm;
 uniform float u_minLevel;
 in vec2 v_km;
 out vec4 color;
 void main() {
   float range = length(v_km);
-  if (range >= u_bins) discard;
+  if (range >= u_rangeKm) discard;
   float azimuth = degrees(atan(v_km.x, v_km.y));
   if (azimuth < 0.0) azimuth += 360.0;
   ivec2 size = textureSize(u_scan, 0);
-  ivec2 cell = ivec2(min(int(range), size.x - 1), min(int(azimuth * 2.0), size.y - 1));
+  ivec2 cell = ivec2(min(int(range / u_binKm), size.x - 1), min(int(azimuth * 2.0), size.y - 1));
   float level = texelFetch(u_scan, cell, 0).r * 255.0;
   if (level < u_minLevel) discard;
   color = vec4(texelFetch(u_palette, ivec2(int(level + 0.5), 0), 0).rgb, 1.0);
@@ -188,7 +189,7 @@ void main() {
 
 type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null>; attributes: Record<string, number> }
 
-type Radar = { lat: number; lon: number; bins: number; texture: WebGLTexture }
+type Radar = { lat: number; lon: number; bins: number; binKm: number; texture: WebGLTexture }
 
 type LineBatch = { vao: WebGLVertexArrayObject; buffer: WebGLBuffer; count: number }
 
@@ -349,6 +350,15 @@ export class Renderer {
     }
   }
 
+  // whether any of the square reaching this far from a place is on screen
+  isInView(lat: number, lon: number, reachKm: number): boolean {
+    const reach = reachKm * worldDegreesPerKm(lat)
+    return (
+      Math.abs(lon - this.centerX) <= reach + this.width / 2 / this.pxPerDegree &&
+      Math.abs(mercatorDegrees(lat) - this.centerY) <= reach + this.height / 2 / this.pxPerDegree
+    )
+  }
+
   //
   // Layers
   //
@@ -378,12 +388,13 @@ export class Renderer {
       }
     } else {
       if (radar === undefined) {
-        radar = { lat: picture.lat, lon: picture.lon, bins: picture.bins, texture: this.createTexture(gl.NEAREST) }
+        radar = { lat: picture.lat, lon: picture.lon, bins: picture.bins, binKm: picture.binKm, texture: this.createTexture(gl.NEAREST) }
         this.radars.set(code, radar)
       }
       radar.lat = picture.lat
       radar.lon = picture.lon
       radar.bins = picture.bins
+      radar.binKm = picture.binKm
       gl.bindTexture(gl.TEXTURE_2D, radar.texture)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, picture.bins, GRID_ROWS, 0, gl.RED, gl.UNSIGNED_BYTE, picture.grid)
     }
@@ -540,7 +551,8 @@ export class Renderer {
       }
       gl.uniform2f(this.radar.uniforms.u_site, radar.lon, mercatorDegrees(radar.lat))
       gl.uniform1f(this.radar.uniforms.u_worldPerKm, worldDegreesPerKm(radar.lat))
-      gl.uniform1f(this.radar.uniforms.u_bins, radar.bins)
+      gl.uniform1f(this.radar.uniforms.u_rangeKm, radar.bins * radar.binKm)
+      gl.uniform1f(this.radar.uniforms.u_binKm, radar.binKm)
       gl.bindTexture(gl.TEXTURE_2D, radar.texture)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
     }

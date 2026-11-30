@@ -62,7 +62,9 @@
     <string name="simple_radar_choose_empty">No matching radar stations</string>
     <string name="simple_radar_choose_done">Done</string>
     <string name="simple_radar_choose_select_nearby">Select nearby</string>
+    <string name="simple_radar_choose_select_all">Select all</string>
     <string name="simple_radar_choose_deselect_all">Deselect all</string>
+    <string name="simple_radar_choose_selection_summary">%1$d selected. Zoom out to see them together.</string>
     <string name="simple_radar_none_selected">No radars selected · tap the title to choose</string>
     <string name="simple_radar_choose_distance">%1$s · %2$d mi away</string>
     <string name="simple_radar_full_app">Open full app</string>

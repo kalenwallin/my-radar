@@ -61,7 +61,9 @@ internal object SimpleRadarNowcast {
 
     // range bins of the 8-bit base reflectivity product (N0Q, code 94) are 0.54 nmi = 1 km
     private const val PRODUCT_CODE = 94
-    private const val BIN_KM = 1.0f
+
+    // range bins merged into each one of a coarse scan
+    private const val COARSE_BINS = 4
     private const val KM_PER_DEGREE_LAT = 110.57
     private const val KM_PER_DEGREE_LON = 111.32
 
@@ -116,12 +118,13 @@ internal object SimpleRadarNowcast {
         val bins: Int,
         val angles: FloatArray,
         val data: ByteArray,
-        private val azimuthIndex: IntArray,
-        private val centerAzimuth: FloatArray
+        private val azimuthIndex: ShortArray,
+        private val centerAzimuth: FloatArray,
+        val binKm: Float = 1.0f
     ) {
         // value at a point x km east and y km north of the radar (0 = no echo)
         fun valueAt(x: Float, y: Float): Int {
-            val bin = (sqrt(x * x + y * y) / BIN_KM).toInt()
+            val bin = (sqrt(x * x + y * y) / binKm).toInt()
             if (bin >= bins) {
                 return 0
             }
@@ -136,15 +139,57 @@ internal object SimpleRadarNowcast {
         fun centerAzimuthRadians(radial: Int): Double = Math.toRadians(centerAzimuth[radial].toDouble())
 
         fun centerAzimuthDegrees(radial: Int): Float = centerAzimuth[radial]
+
+        // The same scan with range bins merged, a quarter of the memory: enough for radars far
+        // from the middle of the map. A merged bin has an echo when at least half of its bins do.
+        fun coarsen(): Scan {
+            val coarseBins = bins / COARSE_BINS
+            val merged = ByteArray(radials * coarseBins)
+            for (radial in 0 until radials) {
+                for (bin in 0 until coarseBins) {
+                    val start = radial * bins + bin * COARSE_BINS
+                    var sum = 0
+                    var echoes = 0
+                    for (i in start until start + COARSE_BINS) {
+                        val value = data[i].toInt() and 0xFF
+                        // 0 and 1 are no echo and range folded
+                        if (value >= 2) {
+                            sum += value
+                            echoes += 1
+                        }
+                    }
+                    if (echoes * 2 >= COARSE_BINS) {
+                        merged[radial * coarseBins + bin] = (sum.toFloat() / echoes).roundToInt().toByte()
+                    }
+                }
+            }
+            return Scan(header, radials, coarseBins, angles, merged, azimuthIndex, centerAzimuth, binKm * COARSE_BINS)
+        }
+
+        // where the first radial starts, when the radials are evenly spaced (they normally are)
+        private val evenStart: Float? by lazy(LazyThreadSafetyMode.PUBLICATION) {
+            val width = 360.0f / radials
+            centerAzimuth[0].takeIf { first ->
+                centerAzimuth.indices.all {
+                    val off = abs(centerAzimuth[it] - first - it * width) % 360.0f
+                    min(off, 360.0f - off) < 0.6f * width
+                }
+            }?.let { it - width / 2.0f }
+        }
+
+        // values: laid out like data (the scan's own, or a forecast made from it)
+        fun picture(values: ByteArray): SimpleRadarMosaic.Picture {
+            evenStart?.let { return SimpleRadarMosaic.Picture(radials, bins, binKm, it, values) }
+            val rows = ByteArray(360 * bins)
+            for (row in 0 until 360) {
+                values.copyInto(rows, row * bins, azimuthIndex[row * 10 + 5] * bins, (azimuthIndex[row * 10 + 5] + 1) * bins)
+            }
+            return SimpleRadarMosaic.Picture(360, bins, binKm, 0.0f, rows)
+        }
     }
 
-    // a radar's files from the loop (any order), where the radar should be, and the echo filter
-    // for each file that has one (SimpleRadarEchoFilter)
-    class RadarFiles(
-        val siteLatLon: LatLon,
-        val files: List<String>,
-        val filters: Map<String, SimpleRadarEchoFilter> = mapOf()
-    )
+    // a radar's scans from the loop (any order) and where the radar should be
+    class RadarScans(val siteLatLon: LatLon, val scans: List<Scan>)
 
     // validTimes[step]; scans[radar] is the scan each radar's frames were made from (null if
     // that radar has no forecast); frames[step][radar] the forecast values, same layout as Scan.data
@@ -227,7 +272,7 @@ internal object SimpleRadarNowcast {
         null
     }
 
-    private fun azimuthTable(azimuths: FloatArray, widths: FloatArray): IntArray {
+    private fun azimuthTable(azimuths: FloatArray, widths: FloatArray): ShortArray {
         val table = IntArray(3600) { -1 }
         for (radial in azimuths.indices) {
             val start = (azimuths[radial] * 10.0f).roundToInt()
@@ -245,7 +290,7 @@ internal object SimpleRadarNowcast {
                 last = table[k]
             }
         }
-        return table
+        return ShortArray(table.size) { table[it].toShort() }
     }
 
     //
@@ -255,37 +300,24 @@ internal object SimpleRadarNowcast {
     // Forecast frames every STEP_MINUTES from the main radar's newest scan up to an hour from
     // now. radars[0] is the main radar. Returns null when there isn't enough moving rain or snow
     // to measure motion from (or the data is too old).
-    suspend fun forecast(context: Context, radars: List<RadarFiles>, nowMillis: Long): Forecast? =
+    suspend fun forecast(radars: List<RadarScans>, nowMillis: Long): Forecast? =
         withContext(Dispatchers.Default) {
             // newest scan of each radar, plus older ones to measure motion against
             val chains = radars.map { radar ->
-                async {
-                    radar.files.distinct().mapNotNull { file ->
-                        readHeader(context, file)
-                            ?.takeIf { isFrom(it, radar.siteLatLon) }
-                            ?.let { file to it }
-                    }.sortedBy { it.second.timeMillis }
-                }
-            }.awaitAll().map { headers -> pickChain(headers) }
-            val mainLatest = chains[0].firstOrNull()?.second ?: return@withContext null
+                pickChain(radar.scans.filter { isFrom(it.header, radar.siteLatLon) }.sortedBy { it.header.timeMillis })
+            }
+            val mainLatest = chains[0].firstOrNull()?.header ?: return@withContext null
             if (nowMillis - mainLatest.timeMillis > MAX_SCAN_AGE_MINUTES * 60_000L) {
                 return@withContext null
             }
-            // decode the scans in each chain (without non-weather echoes, so they're neither
-            // tracked nor moved); radars whose newest scan is far off the main radar's are left out
-            val scans = chains.mapIndexed { radar, chain ->
-                async {
-                    if (chain.isEmpty() || abs(chain[0].second.timeMillis - mainLatest.timeMillis) > MATCH_MINUTES * 60_000L) {
-                        listOf()
-                    } else {
-                        chain.map { (file, header) ->
-                            readScan(context, file, header)?.also { radars[radar].filters[file]?.clear(it) }
-                        }
-                            .takeWhile { it != null }
-                            .filterNotNull()
-                    }
+            // radars whose newest scan is far off the main radar's are left out
+            val scans = chains.map { chain ->
+                if (chain.isEmpty() || abs(chain[0].header.timeMillis - mainLatest.timeMillis) > MATCH_MINUTES * 60_000L) {
+                    listOf()
+                } else {
+                    chain
                 }
-            }.awaitAll()
+            }
             if (scans[0].isEmpty()) {
                 return@withContext null
             }
@@ -340,19 +372,19 @@ internal object SimpleRadarNowcast {
             )
         }
 
-    private fun isFrom(header: Header, siteLatLon: LatLon): Boolean =
+    fun isFrom(header: Header, siteLatLon: LatLon): Boolean =
         abs(header.lat - siteLatLon.lat) < 0.1 && abs(header.lon - siteLatLon.lon) < 0.1
 
     // newest first: the newest scan, then ones roughly PAIR_TARGET_MINUTES apart before it
-    private fun pickChain(headers: List<Pair<String, Header>>): List<Pair<String, Header>> {
-        val chain = mutableListOf(headers.lastOrNull() ?: return listOf())
+    private fun pickChain(sorted: List<Scan>): List<Scan> {
+        val chain = mutableListOf(sorted.lastOrNull() ?: return listOf())
         while (chain.size <= PAIRS_PER_RADAR) {
-            val newer = chain.last().second.timeMillis
-            val older = headers.filter {
-                val gap = (newer - it.second.timeMillis) / 60_000f
+            val newer = chain.last().header.timeMillis
+            val older = sorted.filter {
+                val gap = (newer - it.header.timeMillis) / 60_000f
                 gap >= PAIR_MIN_MINUTES && gap <= PAIR_MAX_MINUTES
             }.minByOrNull {
-                abs((newer - it.second.timeMillis) / 60_000f - PAIR_TARGET_MINUTES)
+                abs((newer - it.header.timeMillis) / 60_000f - PAIR_TARGET_MINUTES)
             } ?: break
             chain.add(older)
         }
@@ -576,7 +608,7 @@ internal object SimpleRadarNowcast {
         scans.forEachIndexed { radar, chain ->
             val scan = chain.firstOrNull() ?: return@forEachIndexed
             val offset = offsets[radar] ?: return@forEachIndexed
-            val reach = scan.bins * BIN_KM
+            val reach = scan.bins * scan.binKm
             minX = min(minX, offset[0] - reach)
             minY = min(minY, offset[1] - reach)
             maxX = maxOf(maxX, offset[0] + reach)
@@ -660,7 +692,7 @@ internal object SimpleRadarNowcast {
         for (radial in 0 until scan.radials) {
             for (bin in 0 until scan.bins) {
                 val index = radial * scan.bins + bin
-                val range = (bin + 0.5f) * BIN_KM
+                val range = (bin + 0.5f) * scan.binKm
                 field.sample(range * east[radial] + offset[0], range * north[radial] + offset[1], motion)
                 us[index] = motion[0]
                 vs[index] = motion[1]
@@ -672,7 +704,7 @@ internal object SimpleRadarNowcast {
             for (radial in 0 until scan.radials) {
                 for (bin in 0 until scan.bins) {
                     val index = radial * scan.bins + bin
-                    val range = (bin + 0.5f) * BIN_KM
+                    val range = (bin + 0.5f) * scan.binKm
                     out[index] = scan.valueAt(
                         range * east[radial] - us[index] * lead,
                         range * north[radial] - vs[index] * lead

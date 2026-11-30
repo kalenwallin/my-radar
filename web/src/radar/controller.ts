@@ -9,6 +9,7 @@ import { activeKinds, alertsAt, fetchAreaAlerts, fetchStormWarnings } from './al
 import type { AlertInfo, AreaAlert, Rgb, StormWarning } from './alerts.ts'
 import { CLASSIFICATION, REFLECTIVITY, closestFrame, downloadFrame, listFrames, thinFrames } from './frames.ts'
 import type { Frame } from './frames.ts'
+import { mercatorDegrees } from './geo.ts'
 import type { LatLon } from './geo.ts'
 import { isFrom, toGrid } from './level3.ts'
 import type { Scan } from './level3.ts'
@@ -17,13 +18,19 @@ import { MODERATE_DBZ, levelOf } from './palette.ts'
 import type { WorkerRequest, WorkerResponse } from './radar.worker.ts'
 import { DEFAULT_PX_PER_KM, Renderer, downloadCloudTimes } from './renderer.ts'
 import type { GeoLayer, ImageryKind } from './renderer.ts'
-import { atDistance, friendlyName, getSite, nearestSites, siteState } from './sites.ts'
+import { SITES, atDistance, friendlyName, getSite, nearestSites, siteDirectory, siteState } from './sites.ts'
 import type { SiteDistance } from './sites.ts'
 
 // nearby radars drawn under the main one
 const MAX_NEIGHBORS = 5
 const NEIGHBOR_RANGE_MILES = 250
-const PICKER_SITE_COUNT = 20
+const NEARBY_SELECTION_COUNT = 20
+// With more radars than this selected, this many closest to the middle of the map stay loaded,
+// plus every other selected one whose range reaches into view (the whole country, zoomed out).
+export const NEAR_RADARS = 20
+const RADAR_RANGE_KM = 460
+const SCAN_CONCURRENCY = 8
+const MAP_SETTLE_MS = 150
 
 // watches / zone warnings are loaded for states with a radar this close to the user
 const ALERT_RANGE_MILES = 400
@@ -34,6 +41,10 @@ const ALERT_REFRESH_MS = 3 * 60 * 1000
 const LOOP_MS = 60 * 60 * 1000
 const MAX_FRAMES = 12
 const FRAME_MATCH_MS = 8 * 60 * 1000
+// Radars farther from the middle of the map join a loop that is already playing, with scans
+// for every other frame and at reduced detail.
+const FAR_FRAME_STEP = 2
+const FAR_FRAME_MATCH_MS = 13 * 60 * 1000
 
 // a scan's classification is posted about when the scan is (see echoFilter.ts)
 const CLASSIFICATION_MATCH_MS = 3 * 60 * 1000
@@ -43,6 +54,14 @@ export const SPEED_LABELS = ['½×', '1×', '2×']
 const FRAME_DELAY_MS = 400
 
 const REFRESH_INTERVAL_MS = 2 * 60 * 1000
+// A radar makes a new scan every 4 to 10 minutes. The near ones are checked on every refresh and
+// the rest less often, so the whole country isn't downloaded every time.
+const NEAR_SCAN_MS = 0.9 * REFRESH_INTERVAL_MS
+const FAR_SCAN_MS = 5 * 60 * 1000
+// a radar coming back into view shows its last scan until the new one arrives, unless it's too old
+const KEEP_SCAN_MS = 15 * 60 * 1000
+// a radar that is down keeps serving its last scan, even for days; around the main one it's left out
+const MAX_SCAN_AGE_MS = 30 * 60 * 1000
 const CLOCK_INTERVAL_MS = 30 * 1000
 const OLD_SCAN_MINUTES = 15
 
@@ -60,7 +79,7 @@ export const IMAGERY_CHOICES: { label: string; kinds: ImageryKind[] }[] = [
 export type LoopMode = 'live' | 'loading' | 'playing' | 'paused'
 export type StatusTone = 'normal' | 'warn' | 'forecast'
 
-export type PickerOption = { code: string; name: string; distance: number; selected: boolean }
+export type PickerOption = { code: string; id: string; name: string; distance: number; nearby: boolean; selected: boolean }
 
 export type Banner = { title: string; detail: string; color: Rgb; alert: AlertInfo }
 
@@ -83,16 +102,22 @@ export type RadarState = {
   toast: string | null
 }
 
-// timeMillis is the main radar's scan time; scans[0] is the main radar's, then one per neighbor
-// (null: that radar has no scan close to this time)
-type LoopFrame = { timeMillis: number; scans: (Scan | null)[] }
+// timeMillis is the main radar's scan time, postedMillis when it was posted; scans[0] is the main
+// radar's, then one per other radar (null: that radar has no scan close to this time)
+type LoopFrame = { timeMillis: number; postedMillis: number; scans: (Scan | null)[] }
 
 // An open loop: the past hour's frames, then the forecast's once it's ready.
 type Loop = {
+  // farther radars are added here (and to each frame) as their scans arrive
   sites: string[]
   frames: LoopFrame[]
+  // may cover only the first of the sites, until it's worked out again with the added ones
   forecast: Forecast | null
   forecastDone: boolean
+  // the radars asked for, including ones that aren't on the map yet
+  requested: Set<string>
+  // how many of those are still on their way into the loop
+  joining: number
   // the frame on screen (-1 before the first)
   index: number
   timer: ReturnType<typeof setTimeout> | null
@@ -141,6 +166,18 @@ export function formatUntil(millis: number): string {
   return `${day.toLocaleDateString([], { weekday: 'short' })} ${time}`
 }
 
+// Run work on each item, a few at a time, until all are done or the signal is aborted.
+async function runAll<T>(items: T[], concurrency: number, signal: AbortSignal, work: (item: T) => Promise<void>): Promise<void> {
+  const queue = [...items]
+  await Promise.all(
+    Array.from({ length: Math.min(queue.length, concurrency) }, async () => {
+      while (queue.length > 0 && !signal.aborted) {
+        await work(queue.shift()!)
+      }
+    }),
+  )
+}
+
 const minutesText = (minutes: number) => `${minutes} min`
 
 function minutesAgo(millis: number): string {
@@ -167,16 +204,18 @@ export class RadarController {
   private mainSite: string
   // farthest first, which is the draw order (closer radars end up on top)
   private neighbors: string[] = []
-  // the newest scan of each radar on the map
+  // the newest scan of each radar that is or was on the map
   private readonly live = new Map<string, Scan>()
   private latestScanMillis = 0
   private loadFailed = false
-  // bumped whenever what is being loaded for the live view changes, so stale results are dropped
-  private contentRun = 0
+  private liveRun: AbortController | null = null
+  // when each radar's scan is next worth downloading
+  private readonly dueAt = new Map<string, number>()
+  private mapSettleTimer: ReturnType<typeof setTimeout> | null = null
 
   private loop: Loop | null = null
   // identifies the open loop (null: live); results for another loop are dropped
-  private loopRun: object | null = null
+  private loopRun: AbortController | null = null
 
   private warnings: StormWarning[] = []
   private areas: AreaAlert[] = []
@@ -210,7 +249,7 @@ export class RadarController {
       showLight: this.prefs.showLight,
       showClutter: !this.prefs.hideClutter,
       imagery: Math.min(IMAGERY_CHOICES.length - 1, Math.max(0, this.prefs.imagery)),
-      pickerOptions: [],
+      pickerOptions: this.pickerOptions(),
       alertSheet: null,
       toast: null,
     }
@@ -236,7 +275,8 @@ export class RadarController {
 
   dispose(): void {
     this.disposed = true
-    this.contentRun += 1
+    this.liveRun?.abort()
+    clearTimeout(this.mapSettleTimer ?? undefined)
     this.stopLoop()
     document.removeEventListener('visibilitychange', this.onVisibilityChange)
     clearInterval(this.refreshTimer ?? undefined)
@@ -290,8 +330,8 @@ export class RadarController {
     })
   }
 
-  private async decode(scan: Uint8Array, classification: Uint8Array | null): Promise<Scan | null> {
-    return (await this.request({ id: this.nextRequest++, type: 'decode', scan, classification })).scan ?? null
+  private async decode(scan: Uint8Array, classification: Uint8Array | null, coarse = false): Promise<Scan | null> {
+    return (await this.request({ id: this.nextRequest++, type: 'decode', scan, classification, coarse })).scan ?? null
   }
 
   private async loadGeo(): Promise<void> {
@@ -357,52 +397,60 @@ export class RadarController {
 
   // "Refresh" in the menu: back to live radar with everything reloaded.
   refresh(): void {
+    this.dueAt.clear()
     this.closeLoop()
   }
 
-  private getContent(centerAfter = false): void {
+  private getContent(): void {
     if (this.loopRun !== null || this.disposed) {
       return
     }
-    const run = ++this.contentRun
     this.setState({ title: friendlyName(this.mainSite) })
     if (this.latestScanMillis === 0) {
       this.setState({ status: 'Loading radar…', statusTone: 'normal' })
     }
     this.updateNeighbors()
-    const main = this.mainSite
-    this.loadLatestScan(main).then((scan) => {
-      if (run !== this.contentRun) {
-        return
-      }
-      this.loadFailed = scan === null
-      this.latestScanMillis = scan?.header.timeMillis ?? 0
-      this.showLive(main, scan)
-      if (centerAfter) {
-        this.centerOnUser()
-      }
-      this.updateStatus()
-    })
-    for (const site of this.neighbors) {
-      this.loadLatestScan(site).then((scan) => {
-        if (run === this.contentRun) {
-          this.showLive(site, scan)
-          this.updateStatus()
-        }
-      })
-    }
+    this.loadLiveScans()
     this.loadAlerts()
     this.loadCloudTimes()
   }
 
+  // Download the scans that are due, starting in the middle of the map. Scans already on the map
+  // stay until then. Cancels downloads still pending from before (they stay due).
+  private async loadLiveScans(): Promise<void> {
+    this.liveRun?.abort()
+    const run = new AbortController()
+    this.liveRun = run
+    const main = this.mainSite
+    const now = Date.now()
+    const near = new Set([main, ...this.byMapDistance(this.neighbors).slice(0, NEAR_RADARS - 1)])
+    const queue = [...new Set([main, ...this.byMapDistance(this.neighbors)])].filter((code) => (this.dueAt.get(code) ?? 0) <= now)
+    await runAll(queue, SCAN_CONCURRENCY, run.signal, async (site) => {
+      const latest = await this.loadLatestScan(site, run.signal)
+      if (run.signal.aborted) {
+        return
+      }
+      const isDown = latest !== null && site !== main && Date.now() - latest.header.timeMillis > MAX_SCAN_AGE_MS
+      const scan = isDown ? null : latest
+      // one that failed is tried again soon
+      this.dueAt.set(site, Date.now() + (near.has(site) || scan === null ? NEAR_SCAN_MS : FAR_SCAN_MS))
+      if (site === main) {
+        this.loadFailed = scan === null
+        this.latestScanMillis = scan?.header.timeMillis ?? 0
+      }
+      this.showLive(site, scan)
+      this.updateStatus()
+    })
+  }
+
   // Download and decode a radar's newest scan (without birds, bugs and ground clutter when
   // those are hidden). Null if it can't be loaded or isn't from that radar.
-  private async loadLatestScan(code: string): Promise<Scan | null> {
+  private async loadLatestScan(code: string, signal: AbortSignal): Promise<Scan | null> {
     const [bytes, classification] = await Promise.all([
-      downloadFrame(code, REFLECTIVITY, 'sn.last'),
-      this.prefs.hideClutter ? downloadFrame(code, CLASSIFICATION, 'sn.last') : null,
+      downloadFrame(code, REFLECTIVITY, 'sn.last', signal),
+      this.prefs.hideClutter ? downloadFrame(code, CLASSIFICATION, 'sn.last', signal) : null,
     ])
-    if (bytes === null) {
+    if (bytes === null || signal.aborted) {
       return null
     }
     const scan = await this.decode(bytes, classification)
@@ -425,7 +473,7 @@ export class RadarController {
     if (scan === null || values === null || site === undefined) {
       this.renderer.setRadar(code, null)
     } else {
-      this.renderer.setRadar(code, { lat: site.lat, lon: site.lon, bins: scan.bins, grid: toGrid(scan, values) })
+      this.renderer.setRadar(code, { lat: site.lat, lon: site.lon, bins: scan.bins, binKm: scan.binKm, grid: toGrid(scan, values) })
     }
   }
 
@@ -459,67 +507,104 @@ export class RadarController {
     return [...sites.values()]
   }
 
-  // Pick the radars around the user (other than the main one). Returns true if the set changed.
+  private mapDistanceSquared(site: { lat: number; lon: number }): number {
+    const dx = site.lon - this.renderer.centerX
+    const dy = mercatorDegrees(site.lat) - this.renderer.centerY
+    return dx * dx + dy * dy
+  }
+
+  private byMapDistance(codes: string[]): string[] {
+    return codes
+      .map((code) => ({ code, distance: this.mapDistanceSquared(getSite(code)!) }))
+      .sort((a, b) => a.distance - b.distance)
+      .map(({ code }) => code)
+  }
+
+  private activeNeighborSites(): string[] {
+    const selected = this.selectedNeighborSites()
+    if (selected.length < NEAR_RADARS) {
+      return this.inDrawOrder(selected.map((site) => site.code))
+    }
+    const visible = selected.map((site) => site.code).filter((code) => !this.renderer.hiddenSites.has(code))
+    return this.inDrawOrder(
+      this.byMapDistance(visible).filter((code, index) => {
+        const site = getSite(code)!
+        return index < NEAR_RADARS - 1 || this.renderer.isInView(site.lat, site.lon, RADAR_RANGE_KM)
+      }),
+    )
+  }
+
+  // farthest from the user first, so closer radars end up on top
+  private inDrawOrder(codes: string[]): string[] {
+    const distances = new Map(codes.map((code) => [code, this.siteAtUserDistance(code)?.distance ?? 0]))
+    return [...codes].sort((a, b) => distances.get(b)! - distances.get(a)!)
+  }
+
+  // Keep the selected radars for this part of the map. Returns true if the layers changed.
+  // During a loop, radars are only added: the ones already in it keep playing.
   private updateNeighbors(): boolean {
-    const sites = this.selectedNeighborSites()
-      .sort((a, b) => b.distance - a.distance)
-      .map((site) => site.code)
+    let sites = this.activeNeighborSites()
+    if (this.loopRun !== null) {
+      sites = this.inDrawOrder([...new Set([...this.neighbors, ...sites])])
+    }
     const order = [...sites, this.mainSite]
-    const changed = order.join() !== this.renderer.radarOrder.join()
-    if (changed) {
-      for (const code of this.renderer.radarOrder) {
-        if (!order.includes(code)) {
-          this.live.delete(code)
-          this.renderer.setRadar(code, null)
+    const before = this.renderer.radarOrder
+    if (order.join() === before.join()) {
+      return false
+    }
+    const wanted = new Set(order)
+    for (const code of before) {
+      if (!wanted.has(code)) {
+        this.renderer.setRadar(code, null)
+      }
+    }
+    this.neighbors = sites
+    this.renderer.radarOrder = order
+    if (this.loopRun === null) {
+      const shown = new Set(before)
+      for (const code of order) {
+        if (!shown.has(code)) {
+          const scan = this.live.get(code)
+          if (scan !== undefined && Date.now() - scan.header.timeMillis < KEEP_SCAN_MS) {
+            this.showScan(code, scan, scan.data)
+          } else {
+            this.dueAt.delete(code)
+          }
         }
       }
-      this.neighbors = sites
-      this.renderer.radarOrder = order
-      this.renderer.requestRender()
     }
-    this.updatePickerOptions()
-    return changed
+    this.renderer.requestRender()
+    return true
   }
 
   private hasVisibleSites(): boolean {
     return this.renderer.radarOrder.some((code) => !this.renderer.hiddenSites.has(code))
   }
 
-  // The default six sites start checked; additional nearby sites are opt-in. Saved additions
-  // stay in the list even after moving farther away from them.
-  private updatePickerOptions(): void {
+  // Nearby radars start checked. Every site in the catalog can be added.
+  private pickerOptions(): PickerOption[] {
     const defaults = new Set([this.mainSite, ...this.defaultNeighborSites().map((site) => site.code)])
-    const sites = new Map<string, SiteDistance>()
-    for (const site of nearestSites(this.userLatLon, PICKER_SITE_COUNT)) {
-      sites.set(site.code, site)
-    }
-    for (const code of [...defaults, ...this.prefs.added]) {
-      const site = this.siteAtUserDistance(code)
-      if (site !== null && !sites.has(code)) {
-        sites.set(code, site)
-      }
-    }
-    this.setState({
-      pickerOptions: [...sites.values()]
-        .sort((a, b) => a.distance - b.distance)
-        .map((site) => ({
-          code: site.code,
-          name: friendlyName(site.code),
-          distance: site.distance,
-          selected: !this.renderer.hiddenSites.has(site.code) && (defaults.has(site.code) || this.prefs.added.includes(site.code)),
-        })),
-    })
+    const added = new Set(this.prefs.added)
+    const hidden = new Set(this.prefs.hidden)
+    return nearestSites(this.userLatLon, SITES.length).map((site, index) => ({
+      code: site.code,
+      id: siteDirectory(site.code).toUpperCase(),
+      name: friendlyName(site.code),
+      distance: site.distance,
+      nearby: index < NEARBY_SELECTION_COUNT,
+      selected: !hidden.has(site.code) && (defaults.has(site.code) || added.has(site.code)),
+    }))
   }
 
   // Show or hide radars from the picker. Sites outside the default six are remembered as additions.
-  setSitesSelected(codes: string[], selected: boolean): void {
+  setSitesSelected(codes: string[], selected: boolean, { rememberDefaults = false } = {}): void {
     const defaults = new Set([this.mainSite, ...this.defaultNeighborSites().map((site) => site.code)])
     const hidden = new Set(this.prefs.hidden)
     const added = new Set(this.prefs.added)
     for (const code of codes) {
       if (selected) {
         hidden.delete(code)
-        if (!defaults.has(code)) {
+        if (rememberDefaults || !defaults.has(code)) {
           added.add(code)
         }
       } else {
@@ -530,16 +615,8 @@ export class RadarController {
     this.savePrefs({ hidden: [...hidden].sort(), added: [...added].sort() })
     this.renderer.hiddenSites = hidden
     this.renderer.requestRender()
-    // Radars already on the map can be shown and hidden during playback. A newly added or
-    // removed one needs fresh scans and a new loop, so go back to live first.
-    const wanted = this.selectedNeighborSites().map((site) => site.code)
-    const sitesChanged = [...wanted].sort().join() !== [...this.neighbors].sort().join()
-    if (sitesChanged && this.loopRun !== null) {
-      this.closeLoop()
-    } else if (sitesChanged) {
-      this.getContent()
-    }
-    this.updatePickerOptions()
+    this.loadAfterMapMove()
+    this.setState({ pickerOptions: this.pickerOptions() })
     if (this.loop !== null && this.loop.index >= 0) {
       this.showFrameStatus(this.loop, this.loop.index)
     } else {
@@ -569,13 +646,13 @@ export class RadarController {
   }
 
   private async startLoop(): Promise<void> {
-    const run = {}
+    const run = new AbortController()
     this.loopRun = run
     // a refresh that is still loading would draw over the loop's first frames
-    this.contentRun += 1
+    this.liveRun?.abort()
     this.setState({ loopMode: 'loading', status: 'Loading the last hour…', statusTone: 'normal' })
-    const sites = [this.mainSite, ...this.neighbors]
-    const frames = await this.downloadLoop(sites)
+    const sites = [this.mainSite, ...this.byMapDistance(this.neighbors).slice(0, NEAR_RADARS - 1)]
+    const frames = await this.downloadLoop(sites, run.signal)
     if (this.loopRun !== run) {
       return
     }
@@ -584,22 +661,46 @@ export class RadarController {
       this.setState({ loopMode: 'live', status: "Couldn't load the loop. Try again in a minute.", statusTone: 'normal' })
       return
     }
-    const loop: Loop = { sites, frames, forecast: null, forecastDone: false, index: -1, timer: null }
+    const loop: Loop = { sites, frames, forecast: null, forecastDone: false, requested: new Set(sites), joining: 0, index: -1, timer: null }
     this.loop = loop
+    // the rest aren't in this frame yet; don't leave live scans under it
+    for (const code of this.neighbors) {
+      if (!loop.requested.has(code)) {
+        this.renderer.setRadar(code, null)
+      }
+    }
     this.updateTimeline(loop)
     // the forecast is worked out while the past hour plays and joins the loop when ready
-    this.makeForecast(loop).then((forecast) => {
-      if (this.loopRun !== run) {
+    this.makeForecast(loop, run).then(() => this.addLoopRadars(loop, run))
+    this.playLoop(loop)
+  }
+
+  // Add the radars on the map that aren't in the loop yet (they are farther from the middle of
+  // the map), then work out the forecast again with them. Called again when the map moves.
+  private async addLoopRadars(loop: Loop, run: AbortController): Promise<void> {
+    const added = this.byMapDistance(this.neighbors).filter((code) => !loop.requested.has(code))
+    if (this.loopRun !== run || added.length === 0) {
+      return
+    }
+    added.forEach((code) => loop.requested.add(code))
+    loop.joining += added.length
+    const before = loop.sites.length
+    await runAll(added, SCAN_CONCURRENCY, run.signal, async (code) => {
+      const scans = await this.downloadFarFrames(code, loop, run.signal)
+      loop.joining -= 1
+      if (this.loopRun !== run || scans.every((scan) => scan === null)) {
         return
       }
-      loop.forecast = forecast
-      loop.forecastDone = true
-      this.updateTimeline(loop)
-      if (loop.index === loop.frames.length - 1) {
-        this.showFrameStatus(loop, loop.index)
+      loop.sites.push(code)
+      loop.frames.forEach((frame, index) => frame.scans.push(scans[index]))
+      if (loop.index >= 0 && loop.index < loop.frames.length) {
+        const scan = scans[loop.index]
+        this.showScan(code, scan, scan?.data ?? null)
       }
     })
-    this.playLoop(loop)
+    if (this.loopRun === run && loop.sites.length > before) {
+      await this.makeForecast(loop, run)
+    }
   }
 
   private frameCount(loop: Loop): number {
@@ -648,6 +749,7 @@ export class RadarController {
   }
 
   private stopLoop(): void {
+    this.loopRun?.abort()
     clearTimeout(this.loop?.timer ?? undefined)
     this.loop = null
     this.loopRun = null
@@ -677,7 +779,8 @@ export class RadarController {
     } else {
       const forecast = loop.forecast!
       const step = index - loop.frames.length
-      forecast.scans.forEach((scan, radar) => this.showScan(loop.sites[radar], scan, forecast.frames[step][radar]))
+      // radars added since the forecast was made have none yet
+      loop.sites.forEach((code, radar) => this.showScan(code, forecast.scans[radar] ?? null, forecast.frames[step][radar] ?? null))
     }
     // clouds as they were at this frame's time (the newest image for forecast frames)
     this.renderer.cloudTargetTime = this.timeOf(loop, index)
@@ -706,7 +809,7 @@ export class RadarController {
       status = `${formatTime(time)} · ${minutesAgo(time)}`
     } else if (index === latest) {
       status =
-        loop.forecastDone && loop.forecast === null
+        loop.forecastDone && loop.forecast === null && loop.joining === 0
           ? `${formatTime(time)} · latest scan · no rain or snow moving to forecast`
           : `${formatTime(time)} · latest scan`
     } else {
@@ -717,22 +820,30 @@ export class RadarController {
     this.setState({ status: this.hasVisibleSites() ? status : 'No radars selected · tap the title to choose', statusTone: tone })
   }
 
-  // Forecast frames for the main radar and the nearby ones, from the loop's scans.
-  // Null if there's nothing to forecast or it failed.
-  private async makeForecast(loop: Loop): Promise<Forecast | null> {
+  // Forecast frames for every radar in the loop, from its scans: none if there's nothing to
+  // forecast or it failed.
+  private async makeForecast(loop: Loop, run: AbortController): Promise<void> {
     const radars = loop.sites.map((code, radar) => ({
       site: getSite(code)!,
       scans: [...new Set(loop.frames.map((frame) => frame.scans[radar]).filter((scan): scan is Scan => scan !== null))],
     }))
     const response = await this.request({ id: this.nextRequest++, type: 'forecast', radars, nowMillis: Date.now() })
-    return response.forecast ?? null
+    if (this.loopRun !== run) {
+      return
+    }
+    loop.forecast = response.forecast ?? loop.forecast
+    loop.forecastDone = true
+    this.updateTimeline(loop)
+    if (loop.index === loop.frames.length - 1) {
+      this.showFrameStatus(loop, loop.index)
+    }
   }
 
   // List the main radar's frames from the last hour, match each nearby radar's frames to them
   // by time, and download and decode everything.
-  private async downloadLoop(sites: string[]): Promise<LoopFrame[]> {
+  private async downloadLoop(sites: string[], signal: AbortSignal): Promise<LoopFrame[]> {
     const withFilters = this.prefs.hideClutter
-    const mainFrames = thinFrames(await listFrames(sites[0], REFLECTIVITY, Date.now() - LOOP_MS), MAX_FRAMES)
+    const mainFrames = thinFrames(await listFrames(sites[0], REFLECTIVITY, Date.now() - LOOP_MS, signal), MAX_FRAMES)
     if (mainFrames.length < 2) {
       return []
     }
@@ -742,17 +853,17 @@ export class RadarController {
         const wanted: (Frame | null)[] =
           radar === 0
             ? mainFrames
-            : await listFrames(site, REFLECTIVITY, since).then((available) =>
+            : await listFrames(site, REFLECTIVITY, since, signal).then((available) =>
                 mainFrames.map((frame) => closestFrame(available, frame.timeMillis, FRAME_MATCH_MS)),
               )
-        return this.downloadFrames(site, wanted, since, withFilters)
+        return this.downloadFrames(site, wanted, since, withFilters, signal)
       }),
     )
     const frames: LoopFrame[] = []
     mainFrames.forEach((frame, index) => {
       const main = perSite[0][index]
       if (main !== null) {
-        frames.push({ timeMillis: main.header.timeMillis || frame.timeMillis, scans: perSite.map((scans) => scans[index]) })
+        frames.push({ timeMillis: main.header.timeMillis || frame.timeMillis, postedMillis: frame.timeMillis, scans: perSite.map((scans) => scans[index]) })
       }
     })
     return frames
@@ -761,23 +872,37 @@ export class RadarController {
   // Download and decode one radar's loop frames (null: no frame at that time). Frames repeated
   // in the list are downloaded once. withFilters: each is decoded without the echoes its
   // classification says aren't weather.
-  private async downloadFrames(code: string, frames: (Frame | null)[], sinceMillis: number, withFilters: boolean): Promise<(Scan | null)[]> {
+  private async downloadFrames(code: string, frames: (Frame | null)[], sinceMillis: number, withFilters: boolean, signal: AbortSignal, coarse = false): Promise<(Scan | null)[]> {
     const site = getSite(code)
     const unique = [...new Map(frames.filter((frame): frame is Frame => frame !== null).map((frame) => [frame.name, frame])).values()]
-    const classified = withFilters ? await listFrames(code, CLASSIFICATION, sinceMillis) : []
+    const classified = withFilters ? await listFrames(code, CLASSIFICATION, sinceMillis, signal) : []
     const scans = new Map<string, Scan | null>()
     await Promise.all(
       unique.map(async (frame) => {
         const label = closestFrame(classified, frame.timeMillis, CLASSIFICATION_MATCH_MS)
         const [bytes, classification] = await Promise.all([
-          downloadFrame(code, REFLECTIVITY, frame.name),
-          label === null ? null : downloadFrame(code, CLASSIFICATION, label.name),
+          downloadFrame(code, REFLECTIVITY, frame.name, signal),
+          label === null ? null : downloadFrame(code, CLASSIFICATION, label.name, signal),
         ])
-        const scan = bytes === null ? null : await this.decode(bytes, classification)
+        const scan = bytes === null || signal.aborted ? null : await this.decode(bytes, classification, coarse)
         scans.set(frame.name, scan !== null && site !== undefined && isFrom(scan.header, site) ? scan : null)
       }),
     )
     return frames.map((frame) => (frame === null ? null : (scans.get(frame.name) ?? null)))
+  }
+
+  // Coarse scans of a radar for a loop's frames. Only the scans closest to every FAR_FRAME_STEPth
+  // frame (counting from the newest) are downloaded; the frames between share them.
+  private async downloadFarFrames(code: string, loop: Loop, signal: AbortSignal): Promise<(Scan | null)[]> {
+    const times = loop.frames.map((frame) => frame.postedMillis)
+    const since = times[0] - FRAME_MATCH_MS
+    const available = await listFrames(code, REFLECTIVITY, since, signal)
+    const kept = times
+      .filter((_, index) => (times.length - 1 - index) % FAR_FRAME_STEP === 0)
+      .map((time) => closestFrame(available, time, FRAME_MATCH_MS))
+      .filter((frame): frame is Frame => frame !== null)
+    const frames = times.map((time) => closestFrame(kept, time, FAR_FRAME_MATCH_MS))
+    return this.downloadFrames(code, frames, since, this.prefs.hideClutter, signal, true)
   }
 
   changeSpeed(): void {
@@ -898,12 +1023,34 @@ export class RadarController {
   // called when the user pans or zooms, so the map stops following their location
   onUserMovedMap(): void {
     this.userMovedMap = true
+    this.onMapViewportChanged()
+  }
+
+  onMapViewportChanged(): void {
+    if (this.prefs.added.length + MAX_NEIGHBORS >= NEAR_RADARS) {
+      clearTimeout(this.mapSettleTimer ?? undefined)
+      this.mapSettleTimer = setTimeout(() => this.loadAfterMapMove(), MAP_SETTLE_MS)
+    }
+  }
+
+  // The map moved or the selection changed: load the radars that are now wanted.
+  private loadAfterMapMove(): void {
+    const changed = this.updateNeighbors()
+    if (this.loopRun === null) {
+      if (changed) {
+        this.updateStatus()
+        this.loadLiveScans()
+      }
+    } else if (this.loop !== null && this.loop.forecastDone) {
+      this.addLoopRadars(this.loop, this.loopRun)
+    }
   }
 
   // The "my location" button: back to the default zoom, centered on the user.
   goToMyLocation(): void {
     this.renderer.setView(this.userLatLon.lat, this.userLatLon.lon, DEFAULT_PX_PER_KM)
     this.userMovedMap = false
+    this.loadAfterMapMove()
     this.locate(true)
   }
 
@@ -958,12 +1105,11 @@ export class RadarController {
       this.mainSite = site
       this.latestScanMillis = 0
       this.stopLoop()
-      this.setState({ loopMode: 'live', timeline: null })
-      this.getContent()
-    } else if (this.loopRun === null && this.updateNeighbors()) {
+      this.setState({ loopMode: 'live', timeline: null, pickerOptions: this.pickerOptions() })
       this.getContent()
     } else {
-      // also refreshes the banner
+      this.setState({ pickerOptions: this.pickerOptions() })
+      this.loadAfterMapMove()
       this.loadAlerts()
     }
   }

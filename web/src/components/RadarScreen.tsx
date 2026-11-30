@@ -1,10 +1,10 @@
 // The radar screen: a full-window radar map with a title, an optional warning banner and a
 // small control card. The web version of the app's activity_simple_radar layout.
 
-import { useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { AlertInfo, Rgb } from '#/radar/alerts'
-import { IMAGERY_CHOICES, RadarController, SPEED_LABELS, formatUntil } from '#/radar/controller'
+import { IMAGERY_CHOICES, NEAR_RADARS, RadarController, SPEED_LABELS, formatUntil } from '#/radar/controller'
 import type { PickerOption, RadarState } from '#/radar/controller'
 import { MAX_DBZ, MIN_DBZ, buildPalette, levelOf } from '#/radar/palette'
 import { Checkbox, ChevronIcon, MoreIcon, MyLocationIcon, PauseIcon, PlayIcon, Radio, RadarSiteIcon, StopIcon, WarningIcon } from './icons'
@@ -46,6 +46,7 @@ export function RadarScreen() {
   const [failed, setFailed] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [pickerOpen, setPickerOpen] = useState(false)
+  const closePicker = useCallback(() => setPickerOpen(false), [])
 
   useEffect(() => {
     let created: RadarController
@@ -159,7 +160,7 @@ export function RadarScreen() {
       </section>
 
       {menuOpen && controller !== null && <Menu state={state} controller={controller} onClose={() => setMenuOpen(false)} onChoose={() => setPickerOpen(true)} />}
-      {pickerOpen && controller !== null && <Picker options={state.pickerOptions} controller={controller} onClose={() => setPickerOpen(false)} />}
+      {pickerOpen && controller !== null && <Picker options={state.pickerOptions} controller={controller} onClose={closePicker} />}
       {state.alertSheet !== null && <AlertSheet alerts={state.alertSheet} onClose={() => controller?.closeAlertSheet()} />}
       {state.toast !== null && (
         <div className="toast" role="status">
@@ -183,7 +184,10 @@ function useMapGestures(canvas: React.RefObject<HTMLCanvasElement | null>, contr
     let pinch = 0
     let multiTouch = false
 
-    const resize = () => renderer.setSize(element.clientWidth, element.clientHeight, Math.min(window.devicePixelRatio || 1, 3))
+    const resize = () => {
+      renderer.setSize(element.clientWidth, element.clientHeight, Math.min(window.devicePixelRatio || 1, 3))
+      controller.onMapViewportChanged()
+    }
     const observer = new ResizeObserver(resize)
     observer.observe(element)
     resize()
@@ -329,24 +333,58 @@ function Sheet({ label, onClose, children }: { label: string; onClose: () => voi
   )
 }
 
-// "Choose radars": nearby radars as checkboxes.
-function Picker({ options, controller, onClose }: { options: PickerOption[]; controller: RadarController; onClose: () => void }) {
+const Picker = memo(function Picker({ options, controller, onClose }: { options: PickerOption[]; controller: RadarController; onClose: () => void }) {
+  const [query, setQuery] = useState('')
+  const list = useRef<HTMLDivElement>(null)
   const selectedCount = options.filter((option) => option.selected).length
-  const codes = options.map((option) => option.code)
+  const nearby = options.filter((option) => option.nearby)
+  const terms = query.toLowerCase().split(/[\s,]+/).filter(Boolean)
+  const matches = options.filter((option) => {
+    const name = option.name.toLowerCase()
+    const id = option.id.toLowerCase()
+    return terms.every((term) => name.includes(term) || id.includes(term))
+  })
   return (
     <Sheet label="Choose radars" onClose={onClose}>
       <h2 className="sheet-title">Choose radars</h2>
-      <p className="sheet-subtitle">Nearby radars are selected by default. Scroll to select more radars for the map.</p>
+      <input
+        className="picker-search"
+        type="search"
+        aria-label="Search by city or station ID"
+        placeholder="Search by city or station ID"
+        value={query}
+        onChange={(event) => {
+          setQuery(event.target.value)
+          if (list.current !== null) list.current.scrollTop = 0
+        }}
+      />
       <div className="sheet-actions">
-        <button type="button" className="text-button" disabled={selectedCount === options.length} onClick={() => controller.setSitesSelected(codes, true)}>
+        <button type="button" className="text-button" disabled={nearby.every((option) => option.selected)} onClick={() => controller.setSitesSelected(nearby.map((option) => option.code), true)}>
+          Select nearby
+        </button>
+        <button
+          type="button"
+          className="text-button"
+          disabled={selectedCount === options.length}
+          onClick={() => controller.setSitesSelected(options.map((option) => option.code), true, { rememberDefaults: true })}
+        >
           Select all
         </button>
-        <button type="button" className="text-button" disabled={selectedCount === 0} onClick={() => controller.setSitesSelected(codes, false)}>
+        <button
+          type="button"
+          className="text-button"
+          disabled={selectedCount === 0}
+          onClick={() => controller.setSitesSelected(options.filter((option) => option.nearby || option.selected).map((option) => option.code), false)}
+        >
           Deselect all
         </button>
       </div>
-      <div className="sheet-list">
-        {options.map((option) => (
+      {selectedCount > NEAR_RADARS ? (
+        <p className="sheet-subtitle" role="status">{selectedCount} selected. Zoom out to see them together.</p>
+      ) : null}
+      <div className="sheet-list" ref={list}>
+        {matches.length === 0 ? <p className="picker-empty" role="status">No matching radar stations</p> : null}
+        {matches.map((option) => (
           <button
             key={option.code}
             type="button"
@@ -360,7 +398,7 @@ function Picker({ options, controller, onClose }: { options: PickerOption[]; con
             </span>
             <span className="option-text">
               <span className="option-title">{option.name}</span>
-              <span className="option-detail">{option.distance} mi away</span>
+              <span className="option-detail">{option.id} · {option.distance} mi away</span>
             </span>
             <Checkbox checked={option.selected} />
           </button>
@@ -371,7 +409,7 @@ function Picker({ options, controller, onClose }: { options: PickerOption[]; con
       </button>
     </Sheet>
   )
-}
+})
 
 // What the alerts at a tapped place say.
 function AlertSheet({ alerts, onClose }: { alerts: AlertInfo[]; onClose: () => void }) {

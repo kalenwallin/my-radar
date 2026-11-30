@@ -11,14 +11,50 @@ export type Frame = { name: string; timeMillis: number }
 
 const directory = (site: string, product: string) => `/api/nexrad/${product}/${siteDirectory(site)}`
 
+// the server now and then leaves a request hanging
+const TIMEOUT_MS = 10_000
+
+// A loop asks for hundreds of files at once. Only this many are fetched at a time, so the timeout
+// covers the download and not the wait for a free connection.
+const MAX_FETCHES = 8
+let fetching = 0
+const waiting: (() => void)[] = []
+
+// Fetch and read a file, trying again once if it stalls or the connection fails. Throws after that.
+async function get<T>(url: string, read: (response: Response) => Promise<T>, signal?: AbortSignal): Promise<T | null> {
+  if (fetching >= MAX_FETCHES) {
+    await new Promise<void>((resolve) => waiting.push(resolve))
+  } else {
+    fetching += 1
+  }
+  try {
+    for (let attempt = 1; ; attempt++) {
+      signal?.throwIfAborted()
+      const timeout = AbortSignal.timeout(TIMEOUT_MS)
+      try {
+        const response = await fetch(url, { signal: signal === undefined ? timeout : AbortSignal.any([signal, timeout]) })
+        return response.ok ? await read(response) : null
+      } catch (error) {
+        if (attempt === 2) {
+          throw error
+        }
+      }
+    }
+  } finally {
+    // hand the place to the next one waiting
+    const next = waiting.shift()
+    if (next === undefined) {
+      fetching -= 1
+    } else {
+      next()
+    }
+  }
+}
+
 // Frames posted at or after sinceMillis, oldest first. Empty if the listing can't be read.
 export async function listFrames(site: string, product: string, sinceMillis: number, signal?: AbortSignal): Promise<Frame[]> {
   try {
-    const response = await fetch(directory(site, product), { signal })
-    if (!response.ok) {
-      return []
-    }
-    const frames = (await response.json()) as Frame[]
+    const frames = (await get(directory(site, product), (response) => response.json() as Promise<Frame[]>, signal)) ?? []
     return frames.filter((frame) => frame.timeMillis >= sinceMillis).sort((a, b) => a.timeMillis - b.timeMillis)
   } catch {
     return []
@@ -28,11 +64,11 @@ export async function listFrames(site: string, product: string, sinceMillis: num
 // name: "sn.last" for the newest scan. Null if nothing was downloaded.
 export async function downloadFrame(site: string, product: string, name: string, signal?: AbortSignal): Promise<Uint8Array | null> {
   try {
-    const response = await fetch(`${directory(site, product)}/${name}`, { signal })
-    if (!response.ok) {
+    const buffer = await get(`${directory(site, product)}/${name}`, (response) => response.arrayBuffer(), signal)
+    if (buffer === null) {
       return null
     }
-    const bytes = new Uint8Array(await response.arrayBuffer())
+    const bytes = new Uint8Array(buffer)
     return bytes.length > 0 ? bytes : null
   } catch {
     return null

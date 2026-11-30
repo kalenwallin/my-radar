@@ -15,7 +15,6 @@
 import { isFrom, valueAt } from './level3.ts'
 import type { Header, Scan } from './level3.ts'
 
-const BIN_KM = 1
 const KM_PER_DEGREE_LAT = 110.57
 const KM_PER_DEGREE_LON = 111.32
 
@@ -409,7 +408,7 @@ function motionField(vectors: Vector[], scans: Scan[][], offsets: ([number, numb
     if (chain.length === 0 || offset === null) {
       return
     }
-    const reach = chain[0].bins * BIN_KM
+    const reach = chain[0].bins * chain[0].binKm
     minX = Math.min(minX, offset[0] - reach)
     minY = Math.min(minY, offset[1] - reach)
     maxX = Math.max(maxX, offset[0] + reach)
@@ -487,7 +486,7 @@ function advect(scan: Scan, offset: [number, number], field: MotionField, leads:
   for (let radial = 0; radial < scan.radials; radial++) {
     for (let bin = 0; bin < scan.bins; bin++) {
       const index = radial * scan.bins + bin
-      const range = (bin + 0.5) * BIN_KM
+      const range = (bin + 0.5) * scan.binKm
       sampleField(field, range * east[radial] + offset[0], range * north[radial] + offset[1], motion)
       us[index] = motion[0]
       vs[index] = motion[1]
@@ -498,7 +497,7 @@ function advect(scan: Scan, offset: [number, number], field: MotionField, leads:
     for (let radial = 0; radial < scan.radials; radial++) {
       for (let bin = 0; bin < scan.bins; bin++) {
         const index = radial * scan.bins + bin
-        const range = (bin + 0.5) * BIN_KM
+        const range = (bin + 0.5) * scan.binKm
         out[index] = valueAt(scan, range * east[radial] - us[index] * lead, range * north[radial] - vs[index] * lead)
       }
     }

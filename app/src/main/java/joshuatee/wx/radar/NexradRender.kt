@@ -37,6 +37,7 @@ import joshuatee.wx.objects.PolygonWarning
 import joshuatee.wx.settings.RadarPreferences
 import joshuatee.wx.util.ProjectionNumbers
 import joshuatee.wx.util.UtilityLog
+import kotlin.math.abs
 
 class NexradRender(private val context: Context, val paneNumber: Int) : Renderer {
 
@@ -69,22 +70,9 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     val wxglNexradLevel3 = NexradLevel3()
     val construct = NexradRenderConstruct(context, state, data, ::scaleLength)
 
-    //
-    // Simple radar mosaic: other radars drawn underneath this one in the same view.
-    // Each layer is another NexradRender used only as a data holder (never attached to a
-    // surface); its radials are drawn shifted to that radar's position in this radar's
-    // projection and scaled for the projection's stretch at that latitude.
-    // Layers are drawn in list order, then this radar on top.
-    //
-    class MosaicLayer(
-        val render: NexradRender,
-        val offsetX: Float,
-        val offsetY: Float,
-        val scale: Float
-    )
-
+    // Simple radar: other radars drawn under this one in the same view (see SimpleRadarMosaic).
     @Volatile
-    var mosaicLayers: List<MosaicLayer> = listOf()
+    internal var mosaic: SimpleRadarMosaic? = null
 
     // Simple radar visibility is independent of downloaded scans, including loop/forecast frames.
     // Empty by default so other radar screens keep drawing every layer.
@@ -95,7 +83,8 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     @Volatile
     var minimumReflectivityDbz: Float? = null
 
-    val visibleMosaicLayers get() = mosaicLayers.filter { it.render.state.rid !in hiddenRadarSites }
+    internal val visibleMosaicLayers: List<SimpleRadarMosaic.Layer>
+        get() = mosaic?.layers.orEmpty().filter { it.picture != null && it.site !in hiddenRadarSites }
     val isRadarVisible get() = !state.hideRadar && state.rid !in hiddenRadarSites
 
     //
@@ -122,9 +111,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
     private var surfaceWidth = 0
     private var surfaceRatio = 1.0f
 
-    val radarBinCount get() = totalBinsOgl
     private var mosaicProgram = 0
-    private val mosaicMatrix = FloatArray(16)
 
     init {
         initializeIndexBuffers()
@@ -278,6 +265,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         )
         GLES20.glLinkProgram(mosaicProgram)
         imagery?.onSurfaceCreated()
+        mosaic?.onSurfaceCreated()
         GLES20.glUseProgram(OpenGLShader.sp_SolidColor)
     }
 
@@ -470,10 +458,7 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         if (zoom <= 0.0f || surfaceWidth == 0) {
             return false
         }
-        // the view is the map scaled by zoom then moved by this much (see onDrawFrame)
-        val centered = RadarPreferences.wxoglCenterOnLocation
-        val moveX = if (centered) state.gpsLatLonTransformed[0] * zoom else state.x
-        val moveY = if (centered) state.gpsLatLonTransformed[1] * zoom else state.y
+        val (moveX, moveY) = viewOffset()
         val halfWidth = state.ortInt.toFloat()
         val halfHeight = state.ortInt / surfaceRatio
         val shown = try {
@@ -496,8 +481,27 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         return shown
     }
 
+    // Whether any of the square of map units reaching this far from a point is on screen.
+    fun isInView(mapX: Float, mapY: Float, reach: Float): Boolean {
+        val zoom = state.zoom
+        val (moveX, moveY) = viewOffset()
+        return surfaceWidth != 0 &&
+                abs(mapX * zoom + moveX) <= state.ortInt + reach * zoom &&
+                abs(mapY * zoom + moveY) <= state.ortInt / surfaceRatio + reach * zoom
+    }
+
+    // the view is the map scaled by zoom then moved by this much (see onDrawFrame)
+    fun viewOffset(): Pair<Float, Float> = if (RadarPreferences.wxoglCenterOnLocation) {
+        Pair(state.gpsLatLonTransformed[0] * state.zoom, state.gpsLatLonTransformed[1] * state.zoom)
+    } else {
+        Pair(state.x, state.y)
+    }
+
     // Simple radar mosaic: neighbouring radars first, then this one, skipping no-echo bins.
-    private fun drawRadarMosaic(layers: List<MosaicLayer>) {
+    private fun drawRadarMosaic(layers: List<SimpleRadarMosaic.Layer>) {
+        // Product 94 stores half-dBZ steps starting at -32 dBZ (30 dBZ is level 124).
+        val minimumLevel = minimumReflectivityDbz?.let { (it + 32.0f) * 2.0f } ?: 0.0f
+        mosaic?.draw(matrixProjectionAndView, layers, minimumLevel, RadarPreferences.nexradBackgroundColor)
         GLES20.glUseProgram(mosaicProgram)
         val mosaicPosition = GLES20.glGetAttribLocation(mosaicProgram, "vPosition")
         val mosaicColor = GLES20.glGetAttribLocation(mosaicProgram, "a_Color")
@@ -505,37 +509,13 @@ class NexradRender(private val context: Context, val paneNumber: Int) : Renderer
         val mosaicMvp = GLES20.glGetUniformLocation(mosaicProgram, "uMVPMatrix")
         GLES20.glEnableVertexAttribArray(mosaicPosition)
         GLES20.glEnableVertexAttribArray(mosaicColor)
-        // Product 94 stores half-dBZ steps starting at -32 dBZ (30 dBZ is level 124).
-        GLES20.glUniform1f(
-            GLES20.glGetUniformLocation(mosaicProgram, "u_MinReflectivity"),
-            minimumReflectivityDbz?.let { (it + 32.0f) * 2.0f } ?: 0.0f
-        )
+        GLES20.glUniform1f(GLES20.glGetUniformLocation(mosaicProgram, "u_MinReflectivity"), minimumLevel)
         GLES20.glUniform3f(
             GLES20.glGetUniformLocation(mosaicProgram, "u_Bg"),
             state.bgColorFRed,
             state.bgColorFGreen,
             state.bgColorFBlue
         )
-        layers.forEach { layer ->
-            Matrix.translateM(
-                mosaicMatrix,
-                0,
-                matrixProjectionAndView,
-                0,
-                layer.offsetX,
-                layer.offsetY,
-                0.0f
-            )
-            Matrix.scaleM(mosaicMatrix, 0, layer.scale, layer.scale, 1.0f)
-            GLES20.glUniformMatrix4fv(mosaicMvp, 1, false, mosaicMatrix, 0)
-            drawRadarBuffers(
-                layer.render.data.radarBuffers,
-                layer.render.radarBinCount,
-                mosaicPosition,
-                mosaicColor,
-                mosaicReflectivity
-            )
-        }
         if (isRadarVisible) {
             GLES20.glUniformMatrix4fv(mosaicMvp, 1, false, matrixProjectionAndView, 0)
             drawRadarBuffers(data.radarBuffers, totalBinsOgl, mosaicPosition, mosaicColor, mosaicReflectivity)
