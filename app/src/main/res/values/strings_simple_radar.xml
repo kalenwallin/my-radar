@@ -58,12 +58,13 @@
     <string name="simple_radar_imagery_both">Aerial map with clouds</string>
     <string name="simple_radar_imagery_unavailable">Cloud imagery isn\'t available right now</string>
     <string name="simple_radar_choose_title">Choose radars</string>
-    <string name="simple_radar_choose_subtitle">Nearby radars are selected by default. Scroll to select more radars for the map.</string>
+    <string name="simple_radar_choose_search">Search by city or station ID</string>
+    <string name="simple_radar_choose_empty">No matching radar stations</string>
     <string name="simple_radar_choose_done">Done</string>
-    <string name="simple_radar_choose_select_all">Select all</string>
+    <string name="simple_radar_choose_select_nearby">Select nearby</string>
     <string name="simple_radar_choose_deselect_all">Deselect all</string>
     <string name="simple_radar_none_selected">No radars selected · tap the title to choose</string>
-    <string name="simple_radar_choose_distance">%1$d mi away</string>
+    <string name="simple_radar_choose_distance">%1$s · %2$d mi away</string>
     <string name="simple_radar_full_app">Open full app</string>
     <string name="simple_radar_warning_here">%1$s for your location</string>
     <string name="simple_radar_warning_until">Until %1$s · tap to read</string>

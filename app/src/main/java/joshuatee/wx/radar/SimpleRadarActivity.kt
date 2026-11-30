@@ -37,13 +37,17 @@ import android.text.Spanned
 import android.text.format.DateFormat
 import android.text.style.ForegroundColorSpan
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.widget.Toolbar
@@ -52,6 +56,12 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
@@ -141,7 +151,7 @@ class SimpleRadarActivity : VideoRecordActivity() {
         // nearby radars drawn under the main one
         private const val MAX_NEIGHBORS = 5
         private const val NEIGHBOR_RANGE_MILES = 250
-        private const val PICKER_SITE_COUNT = 20
+        private const val NEARBY_SELECTION_COUNT = 20
 
         // watches / zone warnings are loaded for states with a radar this close to the user
         private const val ALERT_RANGE_MILES = 400
@@ -700,52 +710,73 @@ class SimpleRadarActivity : VideoRecordActivity() {
     private fun hasVisibleSites(): Boolean =
         isSiteVisible(nexradState.radarSite) || neighbors.any { isSiteVisible(it.site) }
 
-    // The existing six sites start checked; additional nearby sites are opt-in. Saved additions
-    // stay in the menu even after moving farther away from them.
     private fun showRadarPicker() {
         val current = nexradState.radarSite
         val defaults = (listOf(current) + defaultNeighborSites().map { it.codeName }).toSet()
-        val sites = (RadarSites.getNearest(userLatLon, PICKER_SITE_COUNT, includeTdwr = false) +
+        val catalog = RadarSites.getSitesByDistance(userLatLon, includeTdwr = false)
+        val nearbyCodes = (catalog.take(NEARBY_SELECTION_COUNT).map { it.codeName } + defaults).toSet()
+        val sites = (catalog +
                 (defaults + addedRadarSites).map { siteAtUserDistance(it) })
             .distinctBy { it.codeName }.sortedBy { it.distance }
-        val codes = sites.map { it.codeName }
-        val dialog = BottomSheetDialog(this, R.style.SimpleRadarSheet)
-        val sheet = layoutInflater.inflate(R.layout.simple_radar_picker, null)
-        val list = sheet.findViewById<LinearLayout>(R.id.simple_radar_picker_list)
-        val selectAll = sheet.findViewById<MaterialButton>(R.id.simple_radar_picker_select_all)
-        val deselectAll = sheet.findViewById<MaterialButton>(R.id.simple_radar_picker_deselect_all)
-        val cards = mutableMapOf<String, MaterialCardView>()
-        fun isSelected(code: String) = isSiteVisible(code) && (code in defaults || code in addedRadarSites)
-        fun updateBulkButtons() {
-            val selectedCount = codes.count { isSelected(it) }
-            setPickerButtonEnabled(selectAll, selectedCount < codes.size)
-            setPickerButtonEnabled(deselectAll, selectedCount > 0)
-        }
-        fun select(changed: List<String>, selected: Boolean) {
-            setRadarSitesSelected(changed, selected, defaults)
-            changed.forEach { code -> cards[code]?.let { updatePickerOption(it, selected) } }
-            updateBulkButtons()
-        }
-        sites.forEach { site ->
-            cards[site.codeName] = addPickerOption(
-                list,
-                R.drawable.ic_simple_radar_site_24dp,
+        val options = sites.map { site ->
+            val id = RadarSites.nexradId(site.codeName)
+            RadarPickerOption(
+                site.codeName,
                 friendlyName(site.codeName),
-                getString(R.string.simple_radar_choose_distance, site.distance),
-                isSelected(site.codeName)
-            ) { card -> select(listOf(site.codeName), !card.isChecked) }
+                getString(R.string.simple_radar_choose_distance, id, site.distance),
+                id
+            )
         }
-        selectAll.setOnClickListener { select(codes, true) }
-        deselectAll.setOnClickListener { select(codes, false) }
-        updateBulkButtons()
+        val dialog = BottomSheetDialog(this, R.style.SimpleRadarSheet)
+        val sheet = dialog.layoutInflater.inflate(R.layout.simple_radar_picker, null)
+        val list = sheet.findViewById<RecyclerView>(R.id.simple_radar_picker_list)
+        val search = sheet.findViewById<EditText>(R.id.simple_radar_picker_search)
+        val empty = sheet.findViewById<TextView>(R.id.simple_radar_picker_empty)
+        val selectNearby = sheet.findViewById<MaterialButton>(R.id.simple_radar_picker_select_nearby)
+        val deselectAll = sheet.findViewById<MaterialButton>(R.id.simple_radar_picker_deselect_all)
+        fun isSelected(code: String) = isSiteVisible(code) && (code in defaults || code in addedRadarSites)
+        val adapter = RadarPickerAdapter()
+        list.layoutManager = LinearLayoutManager(this)
+        list.adapter = adapter
+
+        fun updateOptions(resetScroll: Boolean = false) {
+            val terms = search.text.toString().split(' ', ',').filter { it.isNotBlank() }
+            val matches = options.filter {
+                terms.all { term -> it.title.contains(term, ignoreCase = true) || it.id.contains(term, ignoreCase = true) }
+            }
+            adapter.submitList(matches.map { it.copy(selected = isSelected(it.code)) }) {
+                if (resetScroll) list.scrollToPosition(0)
+            }
+            empty.isVisible = matches.isEmpty()
+            setPickerButtonEnabled(selectNearby, nearbyCodes.any { !isSelected(it) })
+            setPickerButtonEnabled(deselectAll, options.any { isSelected(it.code) })
+        }
+        adapter.onPick = { code ->
+            setRadarSitesSelected(listOf(code), !isSelected(code), defaults)
+            updateOptions()
+        }
+        search.doAfterTextChanged { updateOptions(resetScroll = true) }
+        selectNearby.setOnClickListener {
+            setRadarSitesSelected(nearbyCodes, true, defaults)
+            updateOptions()
+        }
+        deselectAll.setOnClickListener {
+            setRadarSitesSelected(nearbyCodes + addedRadarSites, false, defaults)
+            updateOptions()
+        }
+        updateOptions()
         sheet.findViewById<View>(R.id.simple_radar_picker_done).setOnClickListener { dialog.dismiss() }
         dialog.setContentView(sheet)
+        dialog.window?.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or
+                    WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+        )
         dialog.behavior.skipCollapsed = true
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.show()
     }
 
-    // Show or hide picker sites, then refresh the map once (so "Select all" doesn't reload the
+    // Show or hide picker sites, then refresh the map once (so bulk selection doesn't reload the
     // neighbors once per site). Sites outside the default six are remembered as additions.
     private fun setRadarSitesSelected(codes: Collection<String>, selected: Boolean, defaults: Set<String>) {
         val hidden = nexradState.render.hiddenRadarSites.toMutableSet()
@@ -785,34 +816,50 @@ class SimpleRadarActivity : VideoRecordActivity() {
         button.alpha = if (enabled) 1.0f else 0.38f
     }
 
-    private fun addPickerOption(
-        list: LinearLayout,
-        icon: Int,
-        title: String,
-        detail: String,
-        selected: Boolean,
-        onPick: (MaterialCardView) -> Unit
-    ): MaterialCardView {
-        val card = layoutInflater.inflate(R.layout.simple_radar_picker_option, list, false) as MaterialCardView
-        card.findViewById<TextView>(R.id.simple_radar_option_title).text = title
-        card.findViewById<TextView>(R.id.simple_radar_option_detail).text = detail
-        val iconView = card.findViewById<ImageView>(R.id.simple_radar_option_icon)
-        iconView.setImageResource(icon)
-        card.isCheckable = true
-        card.checkedIcon = null
-        updatePickerOption(card, selected)
-        card.contentDescription = "$title, $detail"
-        ViewCompat.setAccessibilityDelegate(card, object : AccessibilityDelegateCompat() {
-            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
-                super.onInitializeAccessibilityNodeInfo(host, info)
-                info.className = CheckBox::class.java.name
-                info.isCheckable = true
-                info.isChecked = card.isChecked
-            }
-        })
-        card.setOnClickListener { onPick(card) }
-        list.addView(card)
-        return card
+    private data class RadarPickerOption(
+        val code: String,
+        val title: String,
+        val detail: String,
+        val id: String,
+        val selected: Boolean = false
+    )
+
+    private class RadarPickerHolder(val card: MaterialCardView) : RecyclerView.ViewHolder(card)
+
+    private inner class RadarPickerAdapter :
+        ListAdapter<RadarPickerOption, RadarPickerHolder>(object : DiffUtil.ItemCallback<RadarPickerOption>() {
+            override fun areItemsTheSame(old: RadarPickerOption, new: RadarPickerOption) = old.code == new.code
+            override fun areContentsTheSame(old: RadarPickerOption, new: RadarPickerOption) = old == new
+        }) {
+        var onPick: (String) -> Unit = {}
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RadarPickerHolder {
+            val card = LayoutInflater.from(parent.context)
+                .inflate(R.layout.simple_radar_picker_option, parent, false) as MaterialCardView
+            card.findViewById<ImageView>(R.id.simple_radar_option_icon)
+                .setImageResource(R.drawable.ic_simple_radar_site_24dp)
+            card.isCheckable = true
+            card.checkedIcon = null
+            ViewCompat.setAccessibilityDelegate(card, object : AccessibilityDelegateCompat() {
+                override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                    super.onInitializeAccessibilityNodeInfo(host, info)
+                    info.className = CheckBox::class.java.name
+                    info.isCheckable = true
+                    info.isChecked = card.isChecked
+                }
+            })
+            return RadarPickerHolder(card)
+        }
+
+        override fun onBindViewHolder(holder: RadarPickerHolder, position: Int) {
+            val option = getItem(position)
+            val card = holder.card
+            card.findViewById<TextView>(R.id.simple_radar_option_title).text = option.title
+            card.findViewById<TextView>(R.id.simple_radar_option_detail).text = option.detail
+            card.contentDescription = "${option.title}, ${option.detail}"
+            updatePickerOption(card, option.selected)
+            card.setOnClickListener { onPick(option.code) }
+        }
     }
 
     private fun updatePickerOption(card: MaterialCardView, selected: Boolean) {

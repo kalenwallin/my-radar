@@ -3,7 +3,8 @@
      (simple_radar_picker_option.xml, see SimpleRadarActivity.showRadarPicker). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
     android:orientation="vertical"
     android:paddingBottom="12dp">
 
@@ -22,15 +23,24 @@
         android:textColor="#FFFFFFFF"
         android:textSize="22sp" />
 
-    <TextView
+    <EditText
+        android:id="@+id/simple_radar_picker_search"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
-        android:text="@string/simple_radar_choose_subtitle"
-        android:textColor="#B3FFFFFF"
-        android:textSize="14sp" />
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/simple_radar_menu_bg"
+        android:hint="@string/simple_radar_choose_search"
+        android:imeOptions="actionDone"
+        android:inputType="text|textNoSuggestions"
+        android:minHeight="48dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:singleLine="true"
+        android:textColor="#FFFFFFFF"
+        android:textColorHint="#B3FFFFFF"
+        android:textSize="16sp" />
 
     <!-- start padding + the button's own inset lines the text up with the title -->
     <LinearLayout
@@ -42,11 +52,11 @@
         android:paddingEnd="12dp">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/simple_radar_picker_select_all"
+            android:id="@+id/simple_radar_picker_select_nearby"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/simple_radar_choose_select_all"
+            android:text="@string/simple_radar_choose_select_nearby"
             android:textColor="#3DDC84" />
 
         <com.google.android.material.button.MaterialButton
@@ -59,20 +69,30 @@
             android:textColor="#3DDC84" />
     </LinearLayout>
 
-    <androidx.core.widget.NestedScrollView
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:layout_weight="1"
         android:paddingStart="16dp"
         android:paddingEnd="16dp">
 
-        <LinearLayout
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/simple_radar_picker_list"
             android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/simple_radar_picker_empty"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </androidx.core.widget.NestedScrollView>
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:padding="16dp"
+            android:text="@string/simple_radar_choose_empty"
+            android:textColor="#B3FFFFFF"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/simple_radar_picker_done"

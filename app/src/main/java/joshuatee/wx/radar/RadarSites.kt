@@ -30,10 +30,16 @@ object RadarSites {
 
     fun getName(radarSite: String): String = names[radarSite] ?: ""
 
-    fun getLatLon(radarSite: String): LatLon {
-        val lat = lat[radarSite] ?: ""
-        val lon = "-" + (lon[radarSite] ?: "")
-        return LatLon(lat, lon)
+    fun getLatLon(radarSite: String): LatLon =
+        LatLon(lat[radarSite].orEmpty(), lon[radarSite].orEmpty()).reverse()
+
+    fun nexradId(radarSite: String): String {
+        val prefix = when (radarSite) {
+            "JUA" -> "T"
+            "HKI", "HMO", "HKM", "HWA", "APD", "ACG", "AIH", "AHG", "AKC", "ABC", "AEC", "GUA" -> "P"
+            else -> "K"
+        }
+        return prefix + radarSite
     }
 
     private fun nexradRadarCodes(): List<String> {
@@ -82,7 +88,9 @@ object RadarSites {
         location: LatLon,
         count: Int,
         includeTdwr: Boolean = true
-    ): List<Site> {
+    ): List<Site> = getSitesByDistance(location, includeTdwr).take(count)
+
+    fun getSitesByDistance(location: LatLon, includeTdwr: Boolean): List<Site> {
         val radarSites = mutableListOf<Site>()
         val allRadars = nexradRadarCodes().toMutableList()
         if (includeTdwr) {
@@ -99,7 +107,7 @@ object RadarSites {
             )
         }
         radarSites.sortBy { it.distance }
-        return radarSites.slice(0 until count)
+        return radarSites
     }
 
     fun getNearestCode(
@@ -534,7 +542,7 @@ object RadarSites {
         "FDR" to "98.977",
         "AMA" to "101.709",
         "AHG" to "151.351",
-        "GUA" to "144.811",
+        "GUA" to "-144.811",
         "FFC" to "84.566",
         "EWX" to "98.029",
         "BBX" to "121.632",
