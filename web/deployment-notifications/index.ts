@@ -21,15 +21,15 @@ export function buildNotification(event: BuildEvent, env: Env) {
 
   const buildUrl = `https://dash.cloudflare.com/${env.ACCOUNT_ID}/workers/services/view/${encodeURIComponent(env.WORKER_NAME)}/production/builds/${encodeURIComponent(event.payload.buildUuid)}`;
   return {
-    username: "Radar Deployments",
+    username: "MyRadar Deployments",
     avatar_url: "https://radar.kalenwallin.com/icon.png",
     allowed_mentions: { parse: [] },
     embeds: [{
       title: started
-        ? "🔨 Radar build started"
+        ? "🔨 MyRadar build started"
         : succeeded
-          ? "✅ Radar deployment succeeded"
-          : "❌ Radar build or deployment failed",
+          ? "✅ MyRadar deployment succeeded"
+          : "❌ MyRadar build or deployment failed",
       color: started ? 3900150 : succeeded ? 2278750 : 15680580,
       url: buildUrl,
       description: started
@@ -78,7 +78,7 @@ export default {
         message.ack();
       } catch {
         // Do not log network errors that may contain the secret webhook URL.
-        console.error("Radar deployment notification delivery failed; retrying.");
+        console.error("MyRadar deployment notification delivery failed; retrying.");
         message.retry({ delaySeconds: 60 });
       }
     }

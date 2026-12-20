@@ -16,12 +16,12 @@ const event = (status = 'started') => ({
 
 test('formats build start, successful deployment, and failure messages', () => {
   for (const [status, title] of [
-    ['started', '🔨 Radar build started'],
-    ['succeeded', '✅ Radar deployment succeeded'],
-    ['failed', '❌ Radar build or deployment failed'],
+    ['started', '🔨 MyRadar build started'],
+    ['succeeded', '✅ MyRadar deployment succeeded'],
+    ['failed', '❌ MyRadar build or deployment failed'],
   ]) {
     const body = buildNotification(event(status), env);
-    assert.equal(body.username, 'Radar Deployments');
+    assert.equal(body.username, 'MyRadar Deployments');
     assert.equal(body.avatar_url, 'https://radar.kalenwallin.com/icon.png');
     assert.deepEqual(body.allowed_mentions, { parse: [] });
     assert.equal(body.embeds[0].title, title);
@@ -50,7 +50,7 @@ test('requires Discord confirmation and surfaces delivery failures for retry', a
   const [url, options] = send.mock.calls[0].arguments;
   assert.equal(url.searchParams.get('wait'), 'true');
   assert.equal(options.method, 'POST');
-  assert.equal(JSON.parse(options.body).embeds[0].title, '🔨 Radar build started');
+  assert.equal(JSON.parse(options.body).embeds[0].title, '🔨 MyRadar build started');
   await assert.rejects(deliverNotification(event(), env, async () => new Response(null, { status: 429 })), /HTTP 429/);
   for (const invalid of ['invalid', 'http://discord.com/api/webhooks/123/token', 'https://example.com/api/webhooks/123/token']) {
     await assert.rejects(deliverNotification(event(), { ...env, DISCORD_WEBHOOK_URL: invalid }, send), /not configured correctly/);

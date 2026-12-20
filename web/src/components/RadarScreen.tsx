@@ -23,7 +23,7 @@ const LEGEND_GRADIENT = (() => {
 })()
 
 const INITIAL_STATE: RadarState = {
-  title: 'Radar',
+  title: 'MyRadar',
   status: 'Loading radar…',
   statusTone: 'normal',
   loopMode: 'live',

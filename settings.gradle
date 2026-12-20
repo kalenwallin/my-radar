@@ -6,6 +6,6 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'Radar'
+rootProject.name = 'MyRadar'
 
 include ':app'

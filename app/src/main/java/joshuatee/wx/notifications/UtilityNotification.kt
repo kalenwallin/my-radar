@@ -51,7 +51,7 @@ object UtilityNotification {
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channel =
             NotificationChannel("default", "Channel name", NotificationManager.IMPORTANCE_HIGH)
-        channel.description = "Radar weather"
+        channel.description = "MyRadar weather"
         channel.setSound(
             NotificationPreferences.notifSoundUri.toUri(), AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
@@ -60,10 +60,10 @@ object UtilityNotification {
         notificationManager.createNotificationChannel(channel)
         val channelNoSound = NotificationChannel(
             NOTIFICATION_CHANNEL_STRING_NO_SOUND,
-            "Radar No Sound",
+            "MyRadar No Sound",
             NotificationManager.IMPORTANCE_HIGH
         )
-        channelNoSound.description = "Radar weather no sound"
+        channelNoSound.description = "MyRadar weather no sound"
         channelNoSound.setSound(null, null)
         notificationManager.createNotificationChannel(channelNoSound)
         notificationChannelInitialized = true

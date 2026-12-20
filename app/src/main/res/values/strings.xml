@@ -32,7 +32,7 @@
     <string name="stop_audio">Stop Audio</string>
     <string name="menu_tools">Tools</string>
     <string name="menu_clear_all">Clear all</string>
-    <string name="app_name">Radar</string>
+    <string name="app_name">MyRadar</string>
     <string name="action_settings">Settings</string>
     <string name="action_radar">Radar</string>
     <string name="action_alert">US Alerts</string>
@@ -42,14 +42,14 @@
     <string name="label_radar_markers">Help - radar markers</string>
     <string name="title_activity_settings_main">Settings</string>
     <string name="title_activity_settings_ui">User Interface Settings</string>
-    <string name="title_activity_text_screen">Radar</string>
-    <string name="about_wx">Radar is a modified version of wX by Joshua Tee (https://gitlab.com/joshua.tee/wx), an efficient and configurable method to access weather content from the National Weather Service and NSSL WRF.
+    <string name="title_activity_text_screen">MyRadar</string>
+    <string name="about_wx">MyRadar is a modified version of wX by Joshua Tee (https://gitlab.com/joshua.tee/wx), an efficient and configurable method to access weather content from the National Weather Service and NSSL WRF.
         Additional software and tools are used from Telecine, GraphView,
         bzip2, TouchImageView, OkHttp, ImageMap, HoloColorPicker, and OpenStreetMaps.
         Software is provided \"as is\". Use at your own risk. Use for educational purposes and non-commercial purposes only.
         Do not use for operational purposes.  &#169; 2013&#8211;2025 joshua.tee@gmail.com .
         Privacy Policy: this app does not collect any data from the user or the user’s device.
-        Radar, like wX, is licensed under the GNU GPLv3 license. For more information on the license please go here:
+        MyRadar, like wX, is licensed under the GNU GPLv3 license. For more information on the license please go here:
     http://www.gnu.org/licenses/gpl-3.0.en.html</string>
     <string name="title_activity_settings_location_generic">Location Settings</string>
     <string name="title_activity_hourly">Hourly Forecast</string>
@@ -244,7 +244,7 @@
     <string name="eastern_pacific">Eastern Pacific</string>
     <string name="northern_pacific">Northern Pacific</string>
     <string name="northern_atlantic">Northern Atlantic</string>
-    <string name="wx_logo">Radar logo</string>
+    <string name="wx_logo">MyRadar logo</string>
     <string name="visible_sat">Visible Sat</string>
     <string name="area_forecast_discussion">Area Forecast Discussion</string>
     <string name="hourly_forecast">Hourly Forecast</string>

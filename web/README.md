@@ -1,4 +1,4 @@
-# Radar (web)
+# MyRadar (web)
 
 The app's start screen (the simple radar) as a web page: <https://radar.kalenwallin.com>.
 

@@ -1,7 +1,7 @@
 # Deployment notifications
 
 Cloudflare Workers Builds sends production build events for `radar-web` to
-`#deployments` in kalen's server. It follows Weather's setup: a dedicated event
+`#deployments` in kalen's server. It follows MyWeather’s setup: a dedicated event
 subscription and queue feed a notification Worker, which posts Discord embeds.
 
 Only the `master` branch is delivered. Messages announce build starts, successful
@@ -9,7 +9,7 @@ deployments, and failed builds or deployments. They include the branch, short
 commit hash, and Cloudflare build logs, with mentions disabled.
 
 - Worker: `radar-deployment-notifications`
-- Discord webhook: `Radar Deployments` in `#deployments`
+- Discord webhook: `MyRadar Deployments` in `#deployments`
 - Queue: `radar-deployments` (`88b6c5aabca549b688f361143bf9d54a`)
 - Failed-delivery queue: `radar-deployments-failed`
 - Subscription: `radar-deployment-results` (`eb765870e38748df846483cb92dd716a`)
@@ -30,7 +30,7 @@ rsvg-convert --width 512 --height 512 --output web/public/icon.png assets/icon.s
 
 ## Workers Builds connection
 
-In Cloudflare, `radar-web` → **Settings** → **Builds** connects `kalenwallin/Radar`:
+In Cloudflare, `radar-web` → **Settings** → **Builds** connects `kalenwallin/my-radar`:
 
 - Production branch: `master`
 - Root directory: `web`
