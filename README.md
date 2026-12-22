@@ -1,3 +1,5 @@
+![MyRadar cover art](.github/readme/cover.png)
+
 # MyRadar
 
 A simple weather radar app for Android, with a matching web version at
@@ -6,6 +8,8 @@ A simple weather radar app for Android, with a matching web version at
 MyRadar is a personal fork of [wX](https://gitlab.com/joshua.tee/wx) by Joshua Tee. It opens
 straight to a full-screen radar for where you are; the rest of wX (forecasts, SPC and WPC
 products, models, settings) is still there in the menu.
+
+![MyRadar screenshots](.github/readme/screenshots.png)
 
 ## What's different from wX
 
@@ -39,3 +43,5 @@ The APK is written to `app/build/outputs/apk/debug/`.
 
 GPL-3.0, like wX. See [COPYING](COPYING) and [COPYING.wX](COPYING.wX); licenses for bundled
 third-party code are in [`doc/`](doc).
+
+![Is it raining? Give it 32 minutes.](.github/readme/footer.png)
